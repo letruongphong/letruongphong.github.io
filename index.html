@@ -210,6 +210,17 @@ nav [data-tip]::after{display:none}
 .soc svg{width:16px;height:16px;flex:none;fill:currentColor;color:inherit;transition:color 200ms}
 .btn.soc:hover,.btn.soc:focus-visible{border-color:color-mix(in srgb,var(--b) 70%,transparent);box-shadow:0 0 20px -4px color-mix(in srgb,var(--b) 55%,transparent)}
 .soc:hover svg,.soc:focus-visible svg{color:var(--b)}
+/* Mobile: tách hẳn timecode (trái) và cụm tiện ích (phải) để không bao giờ đè nhau */
+@media(max-width:640px){
+.itc.tcfix .dot,.itc.tcfix .pf{display:none}
+.itc.tcfix{left:12px;top:calc(14px + env(safe-area-inset-top,0px));font-size:11px;padding:6px 10px;letter-spacing:0}
+.util{right:12px;top:calc(14px + env(safe-area-inset-top,0px));padding:4px 8px;gap:4px}
+}
+@media(max-width:399px){
+.util #lbtn svg{display:none}
+.util>button{width:32px;height:32px}
+.util #lbtn{height:32px;padding:0 8px}
+}
 </style>
 </head>
 <body class="intro">
