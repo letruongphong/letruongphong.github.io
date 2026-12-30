@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'unsafe-inline';style-src 'unsafe-inline' https://fonts.googleapis.com;font-src https://fonts.gstatic.com;img-src data: https://raw.githubusercontent.com;connect-src https://api.github.com">
+<title>Quản trị dự án</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#09090B;--card:#121215;--line:#26262c;--fg:#F4F4F5;--mut:#A1A1AA;--ac:#00D4FF}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.5 Inter,system-ui,sans-serif}
+input,textarea,button,.btn{font:inherit;color:inherit;border:1px solid var(--line);border-radius:8px;background:var(--bg);padding:9px 12px}
+input:not([type=checkbox]),textarea{width:100%}textarea{resize:vertical}
+input[type=checkbox]{accent-color:var(--ac);width:17px;height:17px;margin:0}
+button,.btn{cursor:pointer;background:var(--card);text-decoration:none}button:hover:enabled,.btn:hover{border-color:var(--ac)}
+button:disabled{opacity:.4;cursor:default}:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.main{background:var(--ac);border-color:var(--ac);color:#04161b;font-weight:600}
+label{display:grid;gap:5px;color:var(--mut)}.check{display:flex;align-items:center;gap:9px}
+h1{font-size:18px;margin:0}
+#login{max-width:380px;margin:14vh auto;padding:24px;display:grid;gap:14px;background:var(--card);border:1px solid var(--line);border-top:2px solid var(--ac);border-radius:12px}
+header{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:12px 20px;border-bottom:1px solid var(--line)}
+main{display:grid;grid-template-columns:minmax(280px,380px) 1fr;gap:20px;padding:20px;max-width:1200px;margin:auto}
+@media(max-width:800px){main{grid-template-columns:1fr;padding:12px}}
+#list{display:grid;gap:8px;margin-top:10px}
+.item{display:grid;grid-template-columns:72px 1fr;gap:4px 10px;padding:10px;background:var(--card);border:1px solid var(--line);border-radius:10px}
+.item.on{border-color:var(--ac);box-shadow:inset 3px 0 var(--ac)}
+.item img,.noimg{width:72px;aspect-ratio:16/10;object-fit:cover;border-radius:6px;background:var(--line)}
+.item b{display:block;font-weight:500;overflow-wrap:anywhere}.item small{color:var(--mut)}
+.tag{color:var(--ac)}.off .tag{color:var(--mut)}.off img{opacity:.45}
+.acts{grid-column:1/-1;display:flex;gap:6px;justify-content:flex-end}.acts button{padding:3px 11px}
+form{display:grid;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;align-content:start}
+#drop{border:1px dashed var(--ac);border-radius:10px;min-height:150px;place-items:center;text-align:center;padding:10px;cursor:pointer}
+#drop.over{background:#00d4ff1a}#drop img{max-width:100%;max-height:260px;border-radius:6px}
+#drop input{width:auto;max-width:100%}
+.row{display:grid;grid-template-columns:1fr 110px;gap:12px}
+details{border:1px solid var(--line);border-radius:8px;padding:10px 12px}summary{cursor:pointer}
+fieldset{border:0;border-top:1px solid var(--line);padding:10px 0 0;margin:10px 0 0;display:grid;gap:8px}
+footer{position:sticky;bottom:0;display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:12px 20px;background:var(--card);border-top:1px solid var(--line)}
+#status{flex:1;min-width:200px}#status.err{color:#ff7b7b}#status.ok{color:var(--ac)}
+</style></head><body>
+
+<form id="login">
+<h1>Đăng nhập quản trị</h1>
+<label>Fine-grained Personal Access Token<input id="token" type="password" required autocomplete="off"></label>
+<label class="check"><input id="remember" type="checkbox">Ghi nhớ trên trình duyệt này</label>
+<button class="main">Đăng nhập</button>
+<div id="loginMsg" role="alert"></div>
+</form>
+
+<div id="app" hidden>
+<header><h1>Quản trị dự án</h1><button id="logout">Đăng xuất</button></header>
+<main>
+<section><button id="add" class="main">+ Thêm dự án mới</button><div id="list"></div></section>
+<form id="editor" novalidate>
+<label class="check"><input id="visible" type="checkbox">Hiển thị trên Portfolio</label>
+<label id="drop">Kéo thả ảnh bìa vào đây, hoặc bấm để chọn<img id="preview" alt="Xem trước ảnh bìa"><input id="file" type="file" accept="image/*"></label>
+<label>Tiêu đề (Tiếng Việt)<input id="t"></label>
+<div class="row"><label>Thể loại<input id="c" list="cats"></label><label>Năm<input id="y" inputmode="numeric"></label></div>
+<datalist id="cats"><option>Video trình chiếu<option>Phóng sự<option>Tài liệu ngắn<option>Talkshow</datalist>
+<label>Link xem video (YouTube / Drive / Báo)<input id="u" type="url" placeholder="https://"></label>
+<label>Mô tả ngắn<textarea id="d" rows="2"></textarea></label>
+<label>Mô tả chi tiết<textarea id="s" rows="5"></textarea></label>
+<details><summary>Thêm bản dịch tiếng Anh / Trung / Nhật / Hàn (không bắt buộc, bỏ trống sẽ hiện bản Tiếng Việt)</summary><div id="langs"></div></details>
+</form>
+</main>
+<footer><div id="status" role="status"></div><a class="btn" href="https://letruongphong.github.io/" target="_blank" rel="noopener">Mở trang web</a><button id="publish" class="main">Lưu &amp; Xuất bản lên GitHub</button></footer>
+</div>
+
+<script>
+const REPO='letruongphong/letruongphong.github.io',BRANCH='main',KEY='admin_gh_token';
+const $=s=>document.querySelector(s),FIELDS=['t','c','y','u','d','s'];
+let token='',items=[],cur=null,sha=null,dirty=false,busy=false;
+
+async function gh(path,opt={}){
+  const r=await fetch('https://api.github.com/repos/'+REPO+path,{...opt,cache:'no-store',headers:{Authorization:'Bearer '+token,Accept:'application/vnd.github+json'}});
+  if(r.ok)return r.json();
+  const j=await r.json().catch(()=>({}));
+  const msg={401:'Token sai hoặc đã hết hạn.',403:'Token chưa đủ quyền (cần Contents: Read and write) hoặc bị giới hạn lượt gọi.',404:'Không tìm thấy, hoặc token không được cấp quyền cho kho này.',409:'Xung đột phiên bản, hãy bấm xuất bản lại.'}[r.status];
+  throw Object.assign(new Error((msg||'Lỗi GitHub '+r.status)+' ('+(j.message||r.status)+')'),{status:r.status});
+}
+const toB64=str=>{const b=new TextEncoder().encode(str);let out='';for(let i=0;i<b.length;i+=32768)out+=String.fromCharCode(...b.subarray(i,i+32768));return btoa(out)};
+const fromB64=b64=>new TextDecoder().decode(Uint8Array.from(atob(b64.replace(/\s/g,'')),c=>c.charCodeAt(0)));
+const getFile=()=>gh('/contents/projects.json?ref='+BRANCH).catch(e=>{if(e.status===404)return null;throw e});
+const putFile=(path,content,message,oldSha)=>gh('/contents/'+path,{method:'PUT',body:JSON.stringify({message,content,branch:BRANCH,...(oldSha&&{sha:oldSha})})});
+
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const src=p=>p._img||(p.img?(/^https?:/.test(p.img)?p.img:'https://raw.githubusercontent.com/'+REPO+'/'+BRANCH+'/'+p.img):'');
+const status=(text,type='')=>{const el=$('#status');el.textContent=text;el.className=type};
+const touch=()=>{dirty=true;status('Có thay đổi chưa xuất bản.')};
+
+$('#langs').innerHTML=[['en','Tiếng Anh'],['zh','Tiếng Trung'],['ja','Tiếng Nhật'],['ko','Tiếng Hàn']].map(([l,n])=>`<fieldset><legend>${n}</legend>`+[['t','Tiêu đề'],['c','Thể loại'],['d','Mô tả ngắn'],['s','Mô tả chi tiết']].map(([k,label])=>`<textarea rows="${k=='s'?3:1}" data-l="${l}" data-k="${k}" placeholder="${label}" aria-label="${label} (${n})"></textarea>`).join('')+'</fieldset>').join('');
+
+function renderList(){
+  $('#list').innerHTML=items.map((p,i)=>`<div class="item ${p===cur?'on':''} ${p.visible===false?'off':''}" data-i="${i}">
+  ${src(p)?`<img src="${esc(src(p))}" alt="">`:'<span class="noimg"></span>'}
+  <div><b>${esc(p.t||'(Chưa có tiêu đề)')}</b><small>${esc(p.c)} ${esc(p.y)}</small><br><small class="tag">${p.visible===false?'Đang ẩn':'Đang hiện'}</small></div>
+  <div class="acts"><button data-a="up" aria-label="Chuyển lên" ${i?'':'disabled'}>↑</button><button data-a="down" aria-label="Chuyển xuống" ${i<items.length-1?'':'disabled'}>↓</button><button data-a="edit">Sửa</button><button data-a="del">Xóa</button></div></div>`).join('')||'<p>Chưa có dự án. Bấm “Thêm dự án mới” để bắt đầu.</p>';
+}
+function showPreview(){const s=cur&&src(cur);$('#preview').hidden=!s;if(s)$('#preview').src=s;else $('#preview').removeAttribute('src')}
+function select(p){
+  cur=p||null;$('#editor').hidden=!cur;
+  if(cur){
+    FIELDS.forEach(k=>$('#'+k).value=cur[k]||'');
+    $('#visible').checked=cur.visible!==false;$('#file').value='';
+    document.querySelectorAll('[data-l]').forEach(e=>e.value=cur.i18n?.[e.dataset.l]?.[e.dataset.k]||'');
+    showPreview();
+  }
+  renderList();
+}
+$('#editor').oninput=e=>{
+  const el=e.target;if(!cur||el.id==='file')return;
+  if(el.dataset.l)((cur.i18n??={})[el.dataset.l]??={})[el.dataset.k]=el.value;
+  else if(el.id==='visible')cur.visible=el.checked;
+  else cur[el.id]=el.value;
+  touch();renderList();
+};
+$('#editor').onsubmit=e=>e.preventDefault();
+$('#list').onclick=e=>{
+  const row=e.target.closest('.item');if(!row||busy)return;
+  const i=+row.dataset.i,p=items[i],a=e.target.dataset.a;
+  if(a==='up'||a==='down'){const j=i+(a==='up'?-1:1);[items[i],items[j]]=[items[j],items[i]];touch();renderList()}
+  else if(a==='del'){if(!confirm('Xóa dự án “'+(p.t||'chưa đặt tên')+'”?'))return;items.splice(i,1);touch();select(p===cur?items[0]:cur)}
+  else select(p);
+};
+$('#add').onclick=()=>{if(busy)return;const p={id:'p'+Date.now(),visible:true,t:'',c:'Phóng sự',y:String(new Date().getFullYear()),u:'',d:'',s:'',img:''};items.unshift(p);touch();select(p);$('#t').focus()};
+
+async function addImage(file){
+  const p=cur;if(!file||!p||busy)return;
+  try{
+    const bmp=await createImageBitmap(file,{imageOrientation:'from-image'});
+    const k=Math.min(1,1280/bmp.width),cv=document.createElement('canvas');
+    cv.width=Math.round(bmp.width*k);cv.height=Math.round(bmp.height*k);
+    const g=cv.getContext('2d');g.fillStyle='#000';g.fillRect(0,0,cv.width,cv.height);g.drawImage(bmp,0,0,cv.width,cv.height);
+    p._img=cv.toDataURL('image/jpeg',.85);p._name=file.name.replace(/\.\w+$/,'');
+    touch();if(p===cur)showPreview();renderList();
+  }catch{status('Không đọc được ảnh này. Hãy dùng JPG, PNG hoặc WebP.','err')}
+}
+$('#file').onchange=e=>addImage(e.target.files[0]);
+const drop=$('#drop');
+addEventListener('dragover',e=>{e.preventDefault();drop.classList.toggle('over',drop.contains(e.target))});
+addEventListener('drop',e=>{e.preventDefault();drop.classList.remove('over');if(drop.contains(e.target))addImage(e.dataTransfer.files[0])});
+
+const slug=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/gi,'d').toLowerCase().replace(/[^a-z0-9]+/g,'-').slice(0,50).replace(/^-|-$/g,'')||'anh';
+const lock=v=>{busy=v;$('#publish').disabled=$('#add').disabled=$('#logout').disabled=v;$('#editor').inert=v};
+
+$('#publish').onclick=async()=>{
+  if(busy)return;
+  const bad=items.find(p=>!p.t?.trim()||(p.u&&!/^https?:\/\//i.test(p.u.trim())));
+  if(bad){select(bad);return status(bad.t?.trim()?'Link video phải bắt đầu bằng http:// hoặc https://':'Có dự án chưa nhập tiêu đề.','err')}
+  lock(true);
+  try{
+    for(const p of items.filter(p=>p._img)){
+      status('Đang tải ảnh bìa: '+p.t+'...');
+      const path='thumbs/'+slug(p._name||p.t)+'-'+Date.now()+'.jpg';
+      await putFile(path,p._img.split(',')[1],'Thêm ảnh bìa '+path);
+      p.img=path;delete p._img;delete p._name;
+    }
+    status('Đang cập nhật projects.json...');
+    const json=JSON.stringify(items,null,2)+'\n';
+    for(let attempt=0;;attempt++){
+      const latest=await getFile();
+      if((latest?.sha||null)!==sha&&!confirm('projects.json đã được thay đổi ở nơi khác sau khi bạn mở trang. Vẫn ghi đè bằng bản đang sửa?'))throw new Error('Đã hủy. Tải lại trang để lấy bản mới nhất.');
+      sha=latest?.sha||null;
+      try{sha=(await putFile('projects.json',toB64(json),'Cập nhật dự án từ trang quản trị',sha)).content.sha;break}
+      catch(e){if(e.status!==409||attempt>=2)throw e}
+    }
+    dirty=false;status('Đã xuất bản thành công! Web sẽ cập nhật sau ~1 phút.','ok');
+  }catch(e){status('Chưa xuất bản được: '+e.message,'err')}
+  finally{lock(false);renderList()}
+};
+
+async function login(t,remember){
+  token=t;const btn=$('#login button');btn.disabled=true;$('#loginMsg').textContent='Đang kiểm tra quyền truy cập...';
+  try{
+    const repo=await gh('');
+    if(repo.permissions&&!repo.permissions.push)throw new Error('Tài khoản này không có quyền ghi vào kho.');
+    const file=await getFile();
+    items=file?JSON.parse(fromB64(file.content)):[];
+    if(!Array.isArray(items))throw new Error('projects.json phải là một danh sách.');
+    sha=file?.sha||null;dirty=false;
+    try{remember?localStorage.setItem(KEY,t):localStorage.removeItem(KEY)}catch{}
+    $('#token').value='';$('#loginMsg').textContent='';$('#login').hidden=true;$('#app').hidden=false;
+    select(items[0]);status(file?'Đã tải '+items.length+' dự án.':'Kho chưa có projects.json, file sẽ được tạo khi xuất bản.');
+  }catch(e){token='';$('#loginMsg').textContent=e.message}
+  btn.disabled=false;
+}
+$('#login').onsubmit=e=>{e.preventDefault();login($('#token').value.trim(),$('#remember').checked)};
+$('#logout').onclick=()=>{
+  if(dirty&&!confirm('Còn thay đổi chưa xuất bản. Vẫn đăng xuất?'))return;
+  try{localStorage.removeItem(KEY)}catch{}
+  dirty=false;location.reload();
+};
+addEventListener('beforeunload',e=>{if(dirty)e.preventDefault()});
+try{const saved=localStorage.getItem(KEY);if(saved){$('#remember').checked=true;login(saved,true)}}catch{}
+</script>
+</body></html>

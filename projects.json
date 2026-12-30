@@ -1,0 +1,35 @@
+[
+  {
+    "id": "festival-ocop-viet-nam-2026",
+    "visible": true,
+    "order": 1,
+    "year": "2026",
+    "thumb": "thumb-1.jpg",
+    "videoUrl": "https://drive.google.com/file/d/1ZU7QabYXo9Cazar_ZnF6vZG2kA94_OQE/view?usp=sharing",
+    "category": {
+      "vi": "Video trình chiếu",
+      "en": "Presentation video",
+      "zh": "展映视频",
+      "ja": "上映映像",
+      "ko": "상영 영상"
+    },
+    "title": {
+      "vi": "Festival OCOP Việt Nam 2026: Khát vọng từ truyền thống - Bứt phá đến tương lai",
+      "en": "Vietnam OCOP Festival 2026: Aspiration from tradition, breakthrough to the future",
+      "zh": "2026 越南 OCOP 节：源于传统的抱负，迈向未来的突破",
+      "ja": "ベトナム OCOP フェスティバル 2026：伝統から生まれる志、未来への飛躍",
+      "ko": "2026 베트남 OCOP 축제: 전통에서 피어난 열망, 미래를 향한 도약"
+    },
+    "summary": {
+      "vi": "Chủ đề: Khát vọng từ truyền thống - Bứt phá đến tương lai.",
+      "en": "Theme: Aspiration from tradition, breakthrough to the future."
+    },
+    "details": {
+      "vi": "Trình chiếu cho >1000 khán giả tại Phố đi bộ Nguyễn Huệ.",
+      "en": "Screened for 1,000+ people at Nguyễn Huệ Walking Street.",
+      "zh": "在阮惠步行街为 1000 多名观众放映。",
+      "ja": "グエンフエ歩行者天国で1000人以上に上映。",
+      "ko": "응우옌후에 보행자 거리에서 1,000명 이상에게 상영했습니다."
+    }
+  }
+]
