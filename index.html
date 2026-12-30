@@ -243,6 +243,20 @@ body,#intro{transition:background-color .6s,color .6s,opacity .5s,transform .5s}
 :root.light .ilang button[aria-current=true]{color:#0369A1;text-shadow:none}
 :root.light body.intro .util{--card:#fff;--fg:#18181B;--mut:#52525B;--line:rgba(0,0,0,.09);--hi:#fff;--bg:#FAFAFA}
 @media(max-width:640px){.ecl{--h:36px}.util #theme{--h:19px;margin:0 2px}}
+/* ===== Bổ sung: thanh scrubber + con trỏ biến hình ===== */
+#scrub{position:fixed;top:env(safe-area-inset-top,0px);left:0;width:100%;height:2px;z-index:100;pointer-events:none}
+#scrub b{position:absolute;inset:0;background:linear-gradient(90deg,#0369A1,#00D4FF);transform:scaleX(0);transform-origin:left}
+#scrub i{position:absolute;top:-2px;left:-3px;width:6px;height:6px;border-radius:50%;background:#00D4FF;box-shadow:0 0 6px 2px rgba(0,212,255,.8)}
+body.intro #scrub{display:none}
+#cur{display:none}
+@media(hover:hover) and (pointer:fine){
+#cur{display:grid;place-items:center;position:fixed;inset:auto;top:0;left:0;margin:0;padding:0;overflow:hidden;box-sizing:border-box;width:30px;height:30px;border:1.5px solid #00D4FF;border-radius:50%;background:transparent;pointer-events:none;z-index:9999;opacity:0;transition:width .25s,height .25s,background-color .25s,box-shadow .25s,opacity .2s}
+#cur.on{opacity:1}
+#cur.link{width:20px;height:20px;background:rgba(0,212,255,.18);box-shadow:0 0 14px rgba(0,212,255,.6)}
+#cur.play{width:64px;height:64px;background:rgba(0,212,255,.16);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+#cur span{font:700 11px 'JetBrains Mono',monospace;color:#fff;white-space:nowrap;text-shadow:0 1px 4px rgba(0,0,0,.85);opacity:0;transition:opacity .2s}
+#cur.play span{opacity:1}
+}
 </style>
 </head>
 <body class="intro">
@@ -591,6 +605,61 @@ $('#go').onclick=()=>enter(true);$('#quiet').onclick=()=>enter(false);
   }
   document.addEventListener('visibilitychange',()=>document.hidden?stop():start());
   if(still){frame(performance.now());stop();}else start();
+})();
+</script>
+<div id="scrub" aria-hidden="true"><b></b><i></i></div>
+<div id="cur" popover="manual" aria-hidden="true"><span>PLAY ▶</span></div>
+<script>
+// ===== 1. Thanh tiến độ cuộn =====
+(()=>{
+const bar=$('#scrub b'),head=$('#scrub i'),de=document.documentElement;let q=0;
+const draw=()=>{q=0;const max=de.scrollHeight-de.clientHeight,k=max>0?Math.min(Math.max(scrollY/max,0),1):0;
+ bar.style.transform=`scaleX(${k})`;head.style.transform=`translateX(${k*de.clientWidth}px)`};
+const ask=()=>{q||=requestAnimationFrame(draw)};
+addEventListener('scroll',ask,{passive:true});addEventListener('resize',ask);
+new ResizeObserver(ask).observe(document.body);ask();
+})();
+// ===== 2. Con trỏ biến hình (chỉ chuột) =====
+(()=>{
+const c=$('#cur'),mq=matchMedia('(hover:hover) and (pointer:fine)');
+let x=0,y=0,tx=0,ty=0,raf=0,last=0,seen=false;
+// đưa vòng tròn lên lớp trên cùng (kể cả khi popup đang mở)
+const top=()=>{try{if(c.matches(':popover-open'))c.hidePopover();c.showPopover()}catch(e){}};
+const put=()=>c.style.transform=`translate3d(${x}px,${y}px,0) translate(-50%,-50%)`;
+const loop=t=>{const k=calm?1:1-Math.pow(.85,Math.min(t-last,50)/16.67);last=t;
+ x+=(tx-x)*k;y+=(ty-y)*k;put();
+ raf=Math.abs(tx-x)+Math.abs(ty-y)>.1?requestAnimationFrame(loop):0};
+const state=el=>{const card=el.closest?.('#list .card');
+ c.classList.toggle('play',!!card);
+ c.classList.toggle('link',!card&&!!el.closest?.('button,a,[role=button]'))};
+addEventListener('pointermove',e=>{if(!mq.matches||e.pointerType!=='mouse')return c.classList.remove('on');
+ tx=e.clientX;ty=e.clientY;if(!seen){seen=true;x=tx;y=ty;put();top()}
+ c.classList.add('on');state(e.target);
+ if(!raf){last=performance.now();raf=requestAnimationFrame(loop)}},{passive:true});
+addEventListener('pointerover',e=>{if(e.pointerType==='mouse')state(e.target)},{passive:true});
+document.documentElement.addEventListener('pointerleave',()=>c.classList.remove('on'));
+$$('dialog').forEach(d=>new MutationObserver(()=>{if(seen)top()}).observe(d,{attributes:true,attributeFilter:['open']}));
+})();
+// ===== 3. Giải mã chữ khi đổi ngôn ngữ =====
+(()=>{
+const SET={zh:'一二十丁七人入八力口',ja:'ノメソリニトハレ二一',ko:'ㅡㅣㄱㄴㅅㅇㅁㅋ',x:'abcdefghijklmnopqrstuvwxyz'};
+let raf=0,nodes=[],boxes=[],prev;
+const stop=()=>{cancelAnimationFrame(raf);nodes.forEach(([n,s])=>n.nodeValue=s);boxes.forEach(([e,h])=>e.style.height=h);nodes=[];boxes=[]};
+const run=()=>{const set=SET[lang]||SET.x,seen=new Set();
+ $$('main h1,main h2,main em').forEach(el=>{
+  if(el.matches('h1,h2')){boxes.push([el,el.style.height]);el.style.height=el.offsetHeight+'px'}
+  const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let n;
+  while(n=w.nextNode())if(!seen.has(n)){seen.add(n);nodes.push([n,n.nodeValue])}});
+ const t0=performance.now();let tick=0;
+ const step=t=>{const k=(t-t0)/450;if(k>=1)return stop();
+  if(t-tick>40){tick=t;nodes.forEach(([n,s])=>{const a=Array.from(s);
+   n.nodeValue=a.map((ch,i)=>{if(i<k*a.length||!/[\p{L}\p{N}]/u.test(ch))return ch;
+    const r=set[Math.random()*set.length|0];return ch!==ch.toLowerCase()?r.toUpperCase():r}).join('')})}
+  raf=requestAnimationFrame(step)};
+ step(t0)};
+// trả chữ gốc TRƯỚC khi trang đổi ngôn ngữ, chạy hiệu ứng SAU đó
+addEventListener('click',e=>{if(e.target.closest('#lmenu [data-l],#ilang [data-l]')){stop();prev=lang}},true);
+addEventListener('click',e=>{if(!calm&&e.target.closest('#lmenu [data-l],#ilang [data-l]')&&lang!==prev)run()});
 })();
 </script>
 </body>
