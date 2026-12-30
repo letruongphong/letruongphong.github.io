@@ -37,22 +37,40 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .mono{font:11px 'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.16em;color:var(--mut)}
 section{max-width:1120px;margin:auto;padding:112px 24px;position:relative}
 h2{font-size:clamp(2rem,4.5vw,3.3rem);margin-bottom:40px;line-height:1.25}
-nav{position:fixed;left:20px;top:50%;translate:0 -50%;z-index:8;display:flex;flex-direction:column;gap:6px;padding:7px;border-radius:16px;border:1px solid var(--line);background:color-mix(in srgb,var(--card) 70%,transparent);backdrop-filter:blur(16px);box-shadow:inset 0 1px var(--hi)}
-nav a,nav button{position:relative;width:42px;height:42px;display:grid;place-items:center;border-radius:10px;border:1px solid transparent;color:var(--mut);transition:color .25s,background .25s,border-color .25s,box-shadow .25s}
-nav,nav a,nav button{-webkit-tap-highlight-color:transparent}
-nav svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-@media(hover:hover){nav a:hover,nav button:hover{color:var(--fg);background:color-mix(in srgb,var(--ac) 10%,transparent);border-color:color-mix(in srgb,var(--ac) 55%,transparent);box-shadow:0 0 14px var(--glow)}}
-nav .on,nav .on:hover{color:var(--ac);background:color-mix(in srgb,var(--ac) 15%,transparent);border-color:var(--ac);box-shadow:0 0 14px var(--glow)}
-nav a:active,nav a:focus-visible,nav button:focus-visible{outline:none;background:color-mix(in srgb,var(--ac) 15%,transparent);border-color:var(--ac);box-shadow:0 0 0 1px var(--ac),0 0 16px var(--glow)}
-nav [data-tip]::after{content:attr(data-tip);position:absolute;left:54px;top:50%;translate:-6px -50%;white-space:nowrap;padding:2px 10px;border-radius:8px;background:var(--fg);color:var(--bg);font-size:12px;opacity:0;pointer-events:none;transition:.2s}
-nav [data-tip]:hover::after,nav [data-tip]:focus-visible::after{opacity:1;translate:0 -50%}
+/* ===== Orbital Waypoint Rail ===== */
+nav{--rail:rgba(0,212,255,.25);--tick:rgba(0,212,255,.5);position:fixed;left:20px;top:50%;translate:0 -50%;z-index:8;display:flex;flex-direction:column;gap:14px}
+:root.light nav{--rail:rgba(3,105,161,.3);--tick:rgba(3,105,161,.55)}
+nav::before,nav::after{content:"";position:absolute;top:21px;bottom:21px;z-index:-1;pointer-events:none}
+nav::before{left:calc(50% - .5px);width:1px;background:var(--rail)}
+nav::after{left:calc(50% - 3.5px);width:7px;background:repeating-linear-gradient(180deg,transparent 0 13.5px,var(--tick) 13.5px 14.5px,transparent 14.5px 28px)}
+nav a{position:relative;width:42px;height:42px;display:grid;place-items:center;border-radius:50%;color:var(--mut);-webkit-tap-highlight-color:transparent;transition:color .25s}
+nav a::before{content:"";position:absolute;inset:8px;z-index:-1;border-radius:50%;background:var(--bg);border:1px solid var(--rail);transition:border-color .25s,box-shadow .25s,inset .25s}
+nav svg{position:relative;width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;opacity:.65;transition:opacity .25s}
+nav a i{position:absolute;inset:1px;border-radius:50%;border:1px solid var(--tick);border-top-color:transparent;opacity:0;pointer-events:none;transition:opacity .3s}
+nav a i::after{content:"";position:absolute;width:4px;height:4px;border-radius:50%;left:4px;top:4px;background:var(--ac);box-shadow:0 0 6px var(--ac)}
+nav a.on{color:#04121A}
+:root.light nav a.on{color:#fff}
+nav a.on::before{inset:9px;border-color:transparent;background:radial-gradient(circle at 35% 30%,#d4f8ff,#00D4FF 50%,#0284C7);box-shadow:0 0 14px 2px rgba(0,212,255,.55)}
+:root.light nav a.on::before{background:radial-gradient(circle at 35% 30%,#38BDF8,#0369A1 70%);box-shadow:0 0 10px rgba(3,105,161,.45)}
+nav a.on svg{opacity:1}
+nav a.on i{opacity:1;animation:orbit 10s linear infinite}
+@keyframes orbit{to{rotate:360deg}}
+@media(hover:hover){nav a:not(.on):hover{color:var(--ac)}nav a:not(.on):hover::before{border-color:var(--ac);box-shadow:0 0 10px var(--glow)}nav a:hover svg{opacity:1}}
+nav a:focus-visible{outline:1px solid var(--ac);outline-offset:1px}
+nav a::after{content:attr(data-tip);position:absolute;left:52px;top:50%;translate:-6px -50%;white-space:nowrap;padding:3px 10px;border:1px solid var(--rail);border-left:2px solid var(--ac);border-radius:2px;background:color-mix(in srgb,var(--card) 88%,transparent);color:var(--ac);font:11px/1.6 'JetBrains Mono',monospace;letter-spacing:.14em;text-transform:uppercase;opacity:0;pointer-events:none;transition:opacity .2s,translate .2s}
+nav a:nth-child(1)::after{content:"00 · " attr(data-tip)}
+nav a:nth-child(2)::after{content:"01 · " attr(data-tip)}
+nav a:nth-child(3)::after{content:"02 · " attr(data-tip)}
+nav a:nth-child(4)::after{content:"03 · " attr(data-tip)}
+nav a:nth-child(5)::after{content:"04 · " attr(data-tip)}
+@media(hover:hover){nav a:hover::after{opacity:1;translate:0 -50%}}
+nav a:focus-visible::after{opacity:1;translate:0 -50%}
 .hero{min-height:100svh;display:grid;grid-template-columns:1.4fr 1fr;align-content:center;align-items:center;gap:56px}
 .copy{display:flex;flex-direction:column;align-items:flex-start;gap:24px}
 .ava{position:relative;display:grid;place-items:center;width:100%;max-width:380px;margin-left:auto;aspect-ratio:4/5;overflow:hidden;border-radius:28px;border:1px solid var(--line);background:radial-gradient(circle at 50% 30%,color-mix(in srgb,var(--ac) 28%,transparent),transparent 65%),var(--card);box-shadow:0 30px 60px -30px rgba(0,0,0,.7);transition:border-color .3s,box-shadow .3s}
 .ava:hover{border-color:var(--ac);box-shadow:0 0 40px -8px color-mix(in srgb,var(--ac) 45%,transparent)}
 .ava span{font:700 5rem 'Plus Jakarta Sans';opacity:.45}
 .ava img,.pv img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s}
-.scroll{position:absolute;bottom:28px;left:24px}
 .ambient{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:-1}
 /* Ambient Aurora: 3 khối sáng mềm luân chuyển (9–14s, quét -18%…+22% khung hình), chỉ dùng transform + opacity (GPU) */
 .aur{position:absolute;aspect-ratio:1;border-radius:50%;filter:blur(110px);opacity:var(--o);transition:opacity .4s;will-change:transform;animation:2s ease-in-out infinite alternate}
@@ -99,6 +117,7 @@ h1{font-size:clamp(1.8rem,3.8vw,3.3rem);line-height:1.25;text-wrap:balance}.nw{w
 .tabs button:not([aria-pressed=true]){transition:border-color 200ms,background-color 200ms,color 200ms,box-shadow 200ms,text-shadow 200ms}
 .tabs button:not([aria-pressed=true]):hover,.tabs button:not([aria-pressed=true]):focus-visible{border-color:#00D4FF;background:rgba(0,212,255,.1);color:#00D4FF;box-shadow:0 0 14px -2px rgba(0,212,255,.35);text-shadow:0 0 10px rgba(0,212,255,.45)}
 :root.light .tabs button:not([aria-pressed=true]):hover,:root.light .tabs button:not([aria-pressed=true]):focus-visible{border-color:#0284C7;background:rgba(2,132,199,.08);color:#0284C7;box-shadow:none;text-shadow:none}
+#empty{display:grid;justify-items:center;gap:20px;padding:56px 24px;text-align:center}#empty[hidden],.card.more[hidden],.tabs[hidden],#list .card[hidden]{display:none}#empty p{font:500 1.1rem 'Plus Jakarta Sans',sans-serif}
 #list{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
 #list .card{padding:10px 10px 20px;cursor:pointer}
 .pv{position:relative;display:block;aspect-ratio:16/10;border-radius:14px;overflow:hidden}
@@ -133,7 +152,6 @@ dialog::backdrop{background:rgba(0,0,0,.6);backdrop-filter:blur(10px)}
 #lbtn,#lmenu{border:1px solid var(--line);background:color-mix(in srgb,var(--card) 80%,transparent);backdrop-filter:blur(16px);box-shadow:inset 0 1px var(--hi)}
 #lbtn{display:flex;align-items:center;gap:6px;padding:5px 13px;border-radius:99px}#lbtn svg{width:16px;height:16px;fill:none;stroke:var(--ac);stroke-width:1.7}
 #lmenu{position:absolute;right:0;top:42px;width:165px;display:grid;padding:6px;border-radius:16px}#lmenu[hidden]{display:none}#lmenu button{text-align:left;padding:6px 10px;border-radius:10px}
-#lmenu button:hover,#lmenu [aria-current=true]{color:var(--ac);background:color-mix(in srgb,var(--ac) 12%,transparent)}
 html:lang(ko){word-break:keep-all}html:lang(ja) :is(h1,h2,h3){word-break:auto-phrase}
 @media(min-width:769px){body{padding-left:84px}}
 @media(max-width:1180px){.steps{grid-template-columns:1fr 1fr}}
@@ -141,7 +159,6 @@ html:lang(ko){word-break:keep-all}html:lang(ja) :is(h1,h2,h3){word-break:auto-ph
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;filter:none;transform:none}}
 #sfx .voff,#sfx.muted .von{display:none}#sfx.muted .voff{display:inline}
 #bgmb svg{transition:opacity .3s}#bgmb .moff{display:none}#bgmb.muted .moff{display:inline}#bgmb.muted svg{opacity:.45}
-@media(max-width:380px){nav{gap:2px}nav a,nav button{width:40px;height:40px}}
 .util{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));right:16px;z-index:8;display:flex;align-items:center;gap:4px;padding:4px;border-radius:99px;border:1px solid var(--line);background:color-mix(in srgb,var(--card) 70%,transparent);backdrop-filter:blur(16px);box-shadow:inset 0 1px var(--hi)}
 .util .lang{position:relative;top:auto;right:auto}
 .util>button,.util #lbtn{position:relative;height:36px;border:0;border-radius:99px;background:none;box-shadow:none;backdrop-filter:none;color:var(--mut)}
@@ -172,15 +189,26 @@ html:lang(ko){word-break:keep-all}html:lang(ja) :is(h1,h2,h3){word-break:auto-ph
 #go:active{transform:scale(.97)}
 #go svg{width:26px;height:26px;fill:currentColor;stroke:none;transform:translateX(2px)}
 #quiet{font-size:13px;color:#8B8B94;text-decoration:underline;text-underline-offset:4px;padding:8px}
-#intro.out{opacity:0;transform:translateY(-4%);pointer-events:none}#intro.out .iglow{filter:brightness(2.2)}
+.sh{position:fixed;left:0;right:0;height:50.5%;z-index:-1;background:#09090B;transition:transform 1.15s cubic-bezier(.76,0,.24,1) .1s}.sh.a{top:0}.sh.b{bottom:0}
+.sh::after{content:"";position:absolute;left:0;right:0;height:1px;background:#00D4FF;box-shadow:0 0 12px 1px rgba(0,212,255,.6);opacity:0;pointer-events:none}
+.sh.a::after{bottom:0}.sh.b::after{top:0}
+#intro.out .sh::after{animation:seam 1.05s ease-out .1s both}
+@keyframes seam{0%{opacity:0}20%{opacity:.85}100%{opacity:0}}
+:root.light .sh{background:#FAFAFA}
+html:root #intro.out{background:transparent;transition:none;pointer-events:none;overflow:hidden}
+#intro.out::after,#intro.out .iglow{opacity:0;transition:opacity .3s}
+#intro.out .sh.a{transform:translateY(-101%)}#intro.out .sh.b{transform:translateY(101%)}
+#intro.out .ibox{opacity:0;transition:opacity .7s}#intro.out #iname{transform:scale(1.08);transition:transform .9s cubic-bezier(.22,1,.36,1)}
+.ripple{position:fixed;z-index:103;border:2px solid #00D4FF;border-radius:50%;box-shadow:0 0 24px #00D4FF,inset 0 0 18px rgba(0,212,255,.6);pointer-events:none}
 body.intro{overflow:hidden}
 .ilang{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:0 2px;max-width:100%;margin-top:-6px;font:11px 'JetBrains Mono',monospace;letter-spacing:.08em}
-.ilang button{padding:8px 7px;color:#8B8B94;transition:color .25s,text-shadow .25s}
-.ilang button:hover{color:#F4F4F5}
-.ilang button[aria-current=true]{color:#00D4FF;text-shadow:0 0 12px rgba(0,212,255,.5)}
+.ilang button{padding:8px 7px}
+
+
 .ilang i{font-style:normal;color:#3F3F46;user-select:none}
 body.intro .util{z-index:101;--card:#121215;--fg:#F4F4F5;--mut:#A1A1AA;--line:rgba(255,255,255,.08);--hi:rgba(255,255,255,.12);--bg:#09090B;color:var(--fg)}
-body.intro .util>button{display:none}
+.util{transition:opacity .5s ease,visibility .5s,background-color .6s,border-color .6s,color .6s}
+body.intro .util{opacity:0;visibility:hidden;pointer-events:none;transition:none}
 /* ===== Mobile ===== */
 @media(max-width:480px){#iname{font-size:clamp(1.7rem,8.4vw,2.2rem);letter-spacing:.06em;margin-right:-.06em}
 .itc{font-size:10px;padding:5px 9px;letter-spacing:.02em}
@@ -201,8 +229,10 @@ h1,h2,h3,.quote h3{overflow-wrap:break-word}
 .mail #addr{flex:1 1 100%;min-width:0;font-size:clamp(.95rem,4.6vw,1.1rem);overflow-wrap:anywhere}
 footer{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
 .util{position:fixed;top:calc(16px + env(safe-area-inset-top,0px));right:16px;z-index:50}
-nav{position:fixed;top:auto;bottom:calc(16px + env(safe-area-inset-bottom,0px));left:50%;translate:none;transform:translateX(-50%);flex-direction:row;z-index:50}
-nav [data-tip]::after{display:none}
+nav{top:auto;bottom:calc(14px + env(safe-area-inset-bottom,0px));left:50%;translate:-50% 0;flex-direction:row;z-index:50;padding:1px 8px;border-radius:99px;border:1px solid rgba(0,212,255,.14);background:color-mix(in srgb,var(--card) 40%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+nav::before{top:calc(50% - .5px);bottom:auto;left:29px;right:29px;width:auto;height:1px}
+nav::after{top:calc(50% - 3.5px);bottom:auto;left:29px;right:29px;width:auto;height:7px;background:repeating-linear-gradient(90deg,transparent 0 13.5px,var(--tick) 13.5px 14.5px,transparent 14.5px 28px)}
+nav a::after{display:none}
 #toast{left:16px;right:16px;bottom:calc(88px + env(safe-area-inset-bottom,0px));text-align:center;overflow-wrap:anywhere}
 }
 .about p,#body p{text-align:justify;text-justify:inter-word}
@@ -222,62 +252,141 @@ nav [data-tip]::after{display:none}
 .util #lbtn{height:32px;padding:0 8px}
 }
 /* ===== Công tắc Nhật thực ===== */
-.ecl,.util #theme{--h:42px;position:relative;flex:none;display:block;width:calc(var(--h)*2);height:var(--h);padding:0;border:0;border-radius:99px;cursor:pointer;
+.ecl,.util #theme{--h:42px;position:relative;flex:none;display:block;width:calc(var(--h)*2);height:var(--h);padding:0;border:0;border-radius:99px;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none;
  background:#141419;box-shadow:inset 0 3px 8px rgba(0,0,0,.75),inset 0 -1px 2px rgba(255,255,255,.1),0 1px 0 rgba(255,255,255,.08);transition:background-color .6s,box-shadow .6s}
 .util #theme{--h:22px;margin:0 3px}.util #theme:hover{background:#141419}
 .ecl .sun,.ecl .moon{position:absolute;top:calc(var(--h)*.12);width:calc(var(--h)*.76);height:calc(var(--h)*.76);border-radius:50%}
 .ecl .sun{right:calc(var(--h)*.12);background:radial-gradient(circle at 40% 38%,#fffbe0,#ffd23f 48%,#ff9416);box-shadow:0 0 calc(var(--h)*.28) rgba(255,180,40,.75)}
 .ecl .moon{left:calc(var(--h)*.12);z-index:1;transform:translateX(var(--h));background:#000;
  box-shadow:0 0 0 1px #fff,0 0 calc(var(--h)*.12) calc(var(--h)*.05) #ffe7a3,0 0 calc(var(--h)*.36) calc(var(--h)*.11) rgba(0,212,255,.85);
- transition:transform .65s cubic-bezier(.34,1.56,.64,1),background-color .4s,box-shadow .5s}
+ transition:transform .9s cubic-bezier(.34,1.4,.64,1),background-color .4s,box-shadow .5s}
 .ecl .moon svg{display:block;width:100%;height:100%;fill:rgba(60,65,85,.28);stroke:none;opacity:0;transition:opacity .4s}
-:root.light .ecl,:root.light .util #theme{background:#e4e6ec;box-shadow:inset 0 3px 7px rgba(30,35,60,.22),inset 0 -2px 3px #fff,0 1px 0 #fff}
-:root.light .ecl .moon{transform:none;background:radial-gradient(circle at 35% 32%,#fff,#d5d9e4 55%,#a9afc0);box-shadow:0 1px 4px rgba(30,35,60,.35)}
-:root.light .ecl .moon svg{opacity:1}
+:root.sw-light .ecl,:root.sw-light .util #theme{background:#e4e6ec;box-shadow:inset 0 3px 7px rgba(30,35,60,.22),inset 0 -2px 3px #fff,0 1px 0 #fff}
+:root.sw-light .ecl .moon{transform:none;background:radial-gradient(circle at 35% 32%,#fff,#d5d9e4 55%,#a9afc0);box-shadow:0 1px 4px rgba(30,35,60,.35)}
+:root.sw-light .ecl .moon svg{opacity:1}
 .ecl:focus-visible{outline:2px solid var(--ac,#00D4FF);outline-offset:3px}
 body,#intro{transition:background-color .6s,color .6s,opacity .5s,transform .5s}
 #intro #dust{z-index:0}
 :root.light #intro{background:#FAFAFA;color:#18181B}
-:root.light .ibox [data-in="0"],:root.light #quiet,:root.light .ilang button,:root.light .itc:not(.tcfix){color:#52525B}
+:root.light .ibox [data-in="0"],:root.light #quiet,:root.light .itc:not(.tcfix){color:#52525B}
 :root.light #go{color:#0369A1;border-color:#0369A1;background:rgba(255,255,255,.6)}
-:root.light .ilang button[aria-current=true]{color:#0369A1;text-shadow:none}
+
 :root.light body.intro .util{--card:#fff;--fg:#18181B;--mut:#52525B;--line:rgba(0,0,0,.09);--hi:#fff;--bg:#FAFAFA}
 @media(max-width:640px){.ecl{--h:36px}.util #theme{--h:19px;margin:0 2px}}
+/* ===== Lan tỏa vòng tròn khi đổi giao diện ===== */
+::view-transition{pointer-events:none}
+::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none;mix-blend-mode:normal}
+::view-transition-old(cur){display:none}
+#cur{view-transition-name:cur}
+:root.vt body,:root.vt body *:not(.moon):not(.moon *){transition:none!important}
 /* ===== Bổ sung: thanh scrubber + con trỏ biến hình ===== */
-#scrub{position:fixed;top:env(safe-area-inset-top,0px);left:0;width:100%;height:2px;z-index:100;pointer-events:none}
-#scrub b{position:absolute;inset:0;background:linear-gradient(90deg,#0369A1,#00D4FF);transform:scaleX(0);transform-origin:left}
-#scrub i{position:absolute;top:-2px;left:-3px;width:6px;height:6px;border-radius:50%;background:#00D4FF;box-shadow:0 0 6px 2px rgba(0,212,255,.8)}
+#scrub{position:fixed;top:env(safe-area-inset-top,0px);left:0;width:100%;height:14px;z-index:100;touch-action:none;cursor:pointer;--bh:2px;--dot:6px}
+#scrub.act{--bh:5px;--dot:13px}
+#scrub u{position:absolute;top:13px;left:0;padding:2px 9px;border-radius:8px;background:var(--fg);color:var(--bg);font:600 11px/1.6 'JetBrains Mono',monospace;text-decoration:none;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .2s}
+#scrub.act u{opacity:1}
+#scrub b{position:absolute;top:0;left:0;width:100%;height:var(--bh);transition:height .2s;background:linear-gradient(90deg,#0369A1,#00D4FF);transform:scaleX(0);transform-origin:left}
+#scrub i{position:absolute;top:calc(var(--bh)/2);left:0;width:var(--dot);height:var(--dot);margin:calc(var(--dot)/-2) 0 0 calc(var(--dot)/-2);transition:width .2s,height .2s,margin .2s,top .2s;border-radius:50%;background:#00D4FF;box-shadow:0 0 6px 2px rgba(0,212,255,.8)}
 body.intro #scrub{display:none}
 #cur{display:none}
 @media(hover:hover) and (pointer:fine){
-#cur{display:grid;place-items:center;position:fixed;inset:auto;top:0;left:0;margin:0;padding:0;overflow:hidden;box-sizing:border-box;width:30px;height:30px;border:1.5px solid #00D4FF;border-radius:50%;background:transparent;pointer-events:none;z-index:9999;opacity:0;transition:width .25s,height .25s,background-color .25s,box-shadow .25s,opacity .2s}
+#cur{display:grid;place-items:center;position:fixed;inset:auto;top:0;left:0;translate:-50% -50%;margin:0;padding:0;overflow:hidden;box-sizing:border-box;width:30px;height:30px;border:1.5px solid #00D4FF;border-radius:50%;background:transparent;pointer-events:none;z-index:9999;opacity:0;will-change:transform;transition:width .18s,height .18s,background-color .18s,border-color .18s,opacity .18s}
 #cur.on{opacity:1}
 #cur.link{width:20px;height:20px;background:rgba(0,212,255,.18);box-shadow:0 0 14px rgba(0,212,255,.6)}
-#cur.play{width:64px;height:64px;background:rgba(0,212,255,.16);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+#cur.play{width:68px;height:68px;background:rgba(0,212,255,.22)}
 #cur span{font:700 11px 'JetBrains Mono',monospace;color:#fff;white-space:nowrap;text-shadow:0 1px 4px rgba(0,0,0,.85);opacity:0;transition:opacity .2s}
 #cur.play span{opacity:1}
+#cur.view{width:68px;height:68px;background:rgba(0,212,255,.22)}
+#cur.view span{opacity:1}
+#cur.play,#cur.view{display:flex;align-items:center;justify-content:center;line-height:1;text-align:center;padding:0;font-size:11px;letter-spacing:.08em}
+#cur.play span,#cur.view span{display:block;line-height:1;font-size:11px;letter-spacing:.08em;margin-right:-.08em}
+#scrub:hover,#scrub.act{--bh:5px;--dot:13px}
+#scrub:hover u,#scrub.act u{opacity:1}
 }
+.skills li{cursor:pointer;user-select:none}
+.skills li:hover,.skills li:focus-visible{background:rgba(0,212,255,.1);outline:none;border-color:var(--ac)}
+#sdlg[open]{z-index:9990;opacity:1;visibility:visible;pointer-events:auto}
+#sdlg{width:min(540px,92vw);background:color-mix(in srgb,var(--card) 72%,transparent);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px)}
+#sdlg[open]{display:flex;flex-direction:column;max-height:85vh;max-height:85dvh;overflow:hidden}
+.sk-top{flex-shrink:0;display:flex;justify-content:space-between;align-items:center;padding:16px 20px 12px}
+.sk-body{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;display:grid;grid-auto-rows:max-content;align-content:start;gap:12px;padding:0 20px 20px}
+.sk-img{position:relative;aspect-ratio:16/10;border-radius:16px;overflow:hidden;background:radial-gradient(circle at 75% 20%,#00D4FF,transparent 55%),linear-gradient(135deg,#082f49,#0369A1 55%,#09090B)}
+.sk-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .3s}
+.sk-body ul{padding-left:18px;font-size:14px}.sk-body li::marker{color:var(--ac)}
+.sk-nav{flex-shrink:0;display:flex;justify-content:space-between;gap:10px;border-top:1px solid rgba(128,128,128,.15);padding:14px 20px;background:inherit}
+.sk-nav button{padding:8px 18px;border:1px solid var(--line);border-radius:99px;background:var(--card)}
+.sk-nav button:hover,.sk-nav button:focus-visible{border-color:var(--ac);color:var(--ac)}
+/* ===== Thanh cuộn modal ===== */
+dialog::-webkit-scrollbar,.sk-body::-webkit-scrollbar{width:5px}
+dialog::-webkit-scrollbar-track,.sk-body::-webkit-scrollbar-track{background:transparent;margin:18px 0}
+dialog::-webkit-scrollbar-thumb,.sk-body::-webkit-scrollbar-thumb{background:rgba(125,150,175,.45);border-radius:99px}
+dialog::-webkit-scrollbar-button,.sk-body::-webkit-scrollbar-button{display:none}
+@supports not selector(::-webkit-scrollbar){dialog,.sk-body{scrollbar-width:thin;scrollbar-color:rgba(125,150,175,.45) transparent}}
+.ping{animation:ping .6s ease-out}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(0,212,255,.75)}100%{box-shadow:0 0 0 12px rgba(0,212,255,0)}}
+.ilang button{border-radius:99px}
+/* ===== Telemetry Bar ===== */
+.util{--rail:rgba(0,212,255,.25);gap:0;padding:3px 6px;border:0;border-radius:2px;background:color-mix(in srgb,var(--bg) 18%,transparent);box-shadow:none;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+:root.light .util{--rail:rgba(3,105,161,.3)}
+.util::before{content:"";position:absolute;inset:0;pointer-events:none;--h:linear-gradient(var(--rail),var(--rail));background:var(--h) 0 0/10px 1px,var(--h) 0 0/1px 10px,var(--h) 100% 0/10px 1px,var(--h) 100% 0/1px 10px,var(--h) 0 100%/10px 1px,var(--h) 0 100%/1px 10px,var(--h) 100% 100%/10px 1px,var(--h) 100% 100%/1px 10px;background-repeat:no-repeat}
+.util>#sfx::before,.util>#theme::before,.util>.lang::before{content:"";position:absolute;left:0;top:50%;width:1px;height:12px;translate:0 -50%;background:var(--rail)}
+.util>#theme{margin:0 9px}.util>#theme::before{left:-9px}
+.util>.lang::before{left:-1px}
+.util>button,.util #lbtn{border-radius:2px}
+.util>button svg{width:16px;height:16px;stroke-width:1.4}
+.util #lbtn{font:11px 'JetBrains Mono',monospace;letter-spacing:.1em}.util #lbtn b{font-weight:500}
+.util #lbtn svg{width:14px;height:14px;stroke-width:1.3}
+.util>button:hover,.util #lbtn:hover,.util #lbtn[aria-expanded=true]{color:var(--ac)}
+.util>#theme:hover{color:var(--mut)}
+/* ===== Thiên thể nền ===== */
+.sky{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.sky>div{--s:420px;position:absolute;width:var(--s);height:var(--s);top:-70px;right:-60px;border-radius:50%;transition:opacity 1.2s ease}
+.luna{opacity:.2;box-shadow:0 0 0 1px rgba(0,212,255,.8),0 0 60px 8px rgba(0,212,255,.55),inset -40px -30px 80px rgba(0,0,0,.7);
+ background:radial-gradient(circle at 30% 34%,#6b7280 0 7%,transparent 9%),radial-gradient(circle at 62% 58%,#64748b 0 11%,transparent 13.5%),radial-gradient(circle at 46% 76%,#6b7280 0 5%,transparent 7%),radial-gradient(circle at 70% 28%,#7c8596 0 4%,transparent 6%),radial-gradient(circle at 24% 62%,#7c8596 0 8%,transparent 12%),radial-gradient(circle at 52% 40%,#94a3b8 0 3%,transparent 4.5%),radial-gradient(circle at 36% 30%,#f8fafc,#cbd5e1 55%,#8792a6)}
+.sol{opacity:0;background:radial-gradient(circle at 42% 40%,#fff3c4,#fbbf24 55%,#f59e0b);box-shadow:0 0 90px 20px rgba(251,191,36,.7)}
+.sol::before,.sol::after{content:"";position:absolute;border-radius:50%;inset:-36px;border:1px solid #b45309;animation:orbit 90s linear infinite}
+.sol::before,.sol::after{background:radial-gradient(circle at 50% 0,#b45309 0 4px,transparent 5px)}
+.sol::after{inset:-80px;border-style:dashed;animation-duration:140s;animation-direction:reverse}
+:root.light .luna{opacity:0}:root.light .sol{opacity:.18}
+@media(max-width:768px){.sky>div{--s:260px;top:40px;right:-80px}}
+
+/* Khung ảnh Hero cố định khi đổi ngôn ngữ */
+@media(min-width:981px){
+.hero{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);align-items:center}
+.hero>.copy{min-width:0;min-height:560px;justify-content:center}
+.hero .copy h1{min-height:5em}
+.hero>div:not(.copy){width:100%;min-width:0;justify-self:end}
+.hero .ava{width:100%;max-width:380px;aspect-ratio:4/5;justify-self:end;margin-left:auto;flex-shrink:0}
+}
+/* Nút ngôn ngữ: chỉ .active được sáng; hover tạm thời, không dùng :focus / :visited cho màu */
+#lmenu button,#ilang button{color:rgba(255,255,255,.6);background:transparent;text-shadow:none;transition:color .2s,background-color .2s;-webkit-tap-highlight-color:transparent}
+:root.light #lmenu button,:root.light #ilang button{color:rgba(0,0,0,.6)}
+@media(hover:hover){
+#lmenu button:not(.active):hover,#ilang button:not(.active):hover{color:#fff;background:rgba(127,127,127,.16)}
+:root.light #lmenu button:not(.active):hover,:root.light #ilang button:not(.active):hover{color:#000}
+}
+#lmenu button.active,#ilang button.active,:root.light #lmenu button.active,:root.light #ilang button.active{color:#00D4FF;background:rgba(0,212,255,.14)}
+:root:not(.light) #ilang button.active{text-shadow:0 0 12px rgba(0,212,255,.5)}
 </style>
 </head>
 <body class="intro">
 <!-- TÙY CHỌN: đặt file nhạc nền nhẹ tên bgm.mp3 cùng thư mục với file HTML -->
 <audio id="bgm" src="bgm.mp3" loop preload="none"></audio>
 <div id="intro" role="dialog" aria-modal="true" aria-labelledby="iname">
-<div class="iglow"></div>
-<div class="ibox"><p class="itc" id="itc"><span id="tc">00:00:00:00</span><span class="dot"> · </span><span class="pf">PORTFOLIO 2026</span></p><h2 id="iname">Lê Trường Phong</h2><p data-in="0">Video Editor &amp; Quay phim</p>
+<i class="sh a"></i><i class="sh b"></i><div class="iglow"></div>
+<div class="ibox"><p class="itc" id="itc"><span id="tc">00:00:00:00</span><span class="dot"> · </span><span class="pf">PORTFOLIO</span></p><h2 id="iname">Lê Trường Phong</h2><p data-in="0">Video Editor &amp; Quay phim</p>
 <button id="go" type="button" aria-label="Bắt đầu trải nghiệm"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4v16l13-8z"/></svg></button>
 <button id="quiet" data-in="2">Vào không bật âm thanh</button>
 <button class="ecl" type="button" aria-label="Đổi giao diện sáng/tối"><span class="sun"></span><span class="moon"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="11" cy="11" r="4"/><circle cx="21" cy="19" r="5"/><circle cx="10" cy="22" r="2.5"/><circle cx="22" cy="8" r="2"/></svg></span></button>
-<div class="ilang" id="ilang" role="group" aria-label="Language"><button data-l="vi" lang="vi">Tiếng Việt</button><i aria-hidden="true">·</i><button data-l="en" lang="en">English</button><i aria-hidden="true">·</i><button data-l="zh" lang="zh">中文</button><i aria-hidden="true">·</i><button data-l="ja" lang="ja">日本語</button><i aria-hidden="true">·</i><button data-l="ko" lang="ko">한국어</button></div></div>
+<div class="ilang" id="ilang" role="group" aria-label="Language"><button type="button" data-lang="vi" lang="vi">Tiếng Việt</button><i aria-hidden="true">·</i><button type="button" data-lang="en" lang="en">English</button><i aria-hidden="true">·</i><button type="button" data-lang="zh" lang="zh">中文</button><i aria-hidden="true">·</i><button type="button" data-lang="ja" lang="ja">日本語</button><i aria-hidden="true">·</i><button type="button" data-lang="ko" lang="ko">한국어</button></div></div>
 </div>
-<noscript><style>#intro{display:none}</style></noscript>
+<noscript><style>#intro{display:none}body.intro .util{opacity:1;visibility:visible;pointer-events:auto}</style></noscript>
 
 <nav aria-label="Menu chính">
-<a class="on" href="#home" data-tip="Trang chủ" aria-label="Trang chủ"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z"/></svg></a>
-<a href="#about" data-tip="Về tôi" aria-label="Về tôi"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></a>
-<a href="#works" data-tip="Dự án" aria-label="Dự án"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9l5 3-5 3z"/></svg></a>
-<a href="#process" data-tip="Quy trình" aria-label="Quy trình"><svg viewBox="0 0 24 24"><path d="M10 6h10M10 12h10M10 18h10M4 6h1M4 12h1M4 18h1"/></svg></a>
-<a href="#contact" data-tip="Liên hệ" aria-label="Liên hệ"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></a>
+<a class="on" href="#home" data-tip="Trang chủ" aria-label="Trang chủ"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z"/></svg><i aria-hidden="true"></i></a>
+<a href="#about" data-tip="Về tôi" aria-label="Về tôi"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><i aria-hidden="true"></i></a>
+<a href="#works" data-tip="Dự án" aria-label="Dự án"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9l5 3-5 3z"/></svg><i aria-hidden="true"></i></a>
+<a href="#process" data-tip="Quy trình" aria-label="Quy trình"><svg viewBox="0 0 24 24"><path d="M10 6h10M10 12h10M10 18h10M4 6h1M4 12h1M4 18h1"/></svg><i aria-hidden="true"></i></a>
+<a href="#contact" data-tip="Liên hệ" aria-label="Liên hệ"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><i aria-hidden="true"></i></a>
 </nav>
 
 <div class="util">
@@ -285,10 +394,11 @@ body.intro #scrub{display:none}
 <button id="sfx" data-tip="Âm thanh: Bật" aria-label="Âm thanh: Bật" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M11 5L6 9H2v6h4l5 4z"/><path class="von" d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/><path class="voff" d="M22 9l-6 6M16 9l6 6"/></svg></button>
 <button id="theme" class="ecl" type="button" data-tip="Sáng / Tối" aria-label="Đổi giao diện sáng/tối"><span class="sun"></span><span class="moon"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="11" cy="11" r="4"/><circle cx="21" cy="19" r="5"/><circle cx="10" cy="22" r="2.5"/><circle cx="22" cy="8" r="2"/></svg></span></button>
 <div class="lang"><button id="lbtn" aria-label="Language" aria-expanded="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3.5 4 3.5 14 0 18M12 3c-3.5 4-3.5 14 0 18"/></svg><b>VI</b>▾</button>
-<div id="lmenu" hidden><button data-l="vi">Tiếng Việt (VI)</button><button data-l="en">English (EN)</button><button data-l="zh">中文 (ZH)</button><button data-l="ja">日本語 (JA)</button><button data-l="ko">한국어 (KO)</button></div></div>
+<div id="lmenu" hidden><button type="button" data-lang="vi">Tiếng Việt (VI)</button><button type="button" data-lang="en">English (EN)</button><button type="button" data-lang="zh">中文 (ZH)</button><button type="button" data-lang="ja">日本語 (JA)</button><button type="button" data-lang="ko">한국어 (KO)</button></div></div>
 </div>
 <canvas id="dust" aria-hidden="true"></canvas>
 <div class="ambient" aria-hidden="true"><div class="aur a"></div><div class="aur b"></div><div class="aur c"></div></div>
+<div class="sky" aria-hidden="true"><div class="luna"></div><div class="sol"></div></div>
 <main>
 <section class="hero" id="home">
 <div class="copy">
@@ -301,7 +411,6 @@ body.intro #scrub{display:none}
 <!-- THAY ẢNH CỦA BẠN TẠI ĐÂY: đặt file avatar.jpg cùng thư mục với file HTML này -->
 <img src="avatar.jpg" alt="Lê Trường Phong" onerror="this.remove()">
 </figure></div>
-<a class="mono scroll" href="#about">Cuộn xuống ↓</a>
 </section>
 
 <section id="about">
@@ -310,7 +419,7 @@ body.intro #scrub{display:none}
 <div class="card about s4 r2 rv"><h3>Xin chào, tôi là Trường Phong.</h3><br><p>Tôi là Lê Trường Phong, Video Editor &amp; Quay phim chuyên mảng video báo chí và truyền thông số với 2 năm kinh nghiệm. Thế mạnh của tôi là quay phim hiện trường, xử lý khối lượng tư liệu lớn, xây dựng nhịp dựng chặt chẽ và kết hợp âm thanh, đồ họa thông tin để những nội dung chuyên sâu như phóng sự, tài liệu ngắn, talkshow, video phân tích trở nên dễ tiếp cận nhưng vẫn giữ nguyên tính chuẩn xác.</p></div>
 <div class="card s2 stat rv" style="--d:.1s"><div class="num" data-n="2">2</div><p><b>năm kinh nghiệm</b><br>Video báo chí và truyền thông số</p></div>
 <div class="card s2 stat rv" style="--d:.2s"><div class="num" data-n="1000" data-p=">">&gt;1000</div><p>khán giả xem trình chiếu tại Phố đi bộ Nguyễn Huệ</p></div>
-<div class="card skills s6 rv"><span class="mono">Chuyên môn</span><ul><li>Quay phim hiện trường</li><li>Dựng phóng sự</li><li>Dựng phim ngắn</li><li>Motion Graphics</li></ul><span class="mono">Công cụ</span><ul><li>CapCut Pro</li><li>Canva Pro</li><li>Gemini</li><li>Claude</li></ul></div>
+<div class="card skills s6 rv"><span class="mono">Chuyên môn</span><ul><li data-skill-id="quay-phim">Quay phim hiện trường</li><li data-skill-id="phong-su">Dựng phóng sự</li><li data-skill-id="phim-ngan">Dựng phim ngắn</li><li data-skill-id="motion">Motion Graphics</li></ul><span class="mono">Công cụ</span><ul><li data-skill-id="capcut">CapCut Pro</li><li data-skill-id="canva">Canva Pro</li><li data-skill-id="gemini">Gemini</li><li data-skill-id="claude">Claude</li></ul></div>
 <div class="card quote s6 rv"><h3>“Một bản dựng tốt là khi người xem <em>không còn để ý</em> đến kỹ thuật cắt ghép, mà hoàn toàn cuốn theo câu chuyện.”</h3></div>
 </div>
 </section>
@@ -318,12 +427,8 @@ body.intro #scrub{display:none}
 <section id="works">
 <h2 class="rv">Dự án <em>tiêu biểu</em></h2>
 <div class="tabs rv" id="tabs"></div>
-<div id="list">
-<!-- THAY THUMBNAIL DỰ ÁN 1: đặt file thumb-1.jpg (tỉ lệ 16:10, chụp từ video thật) cùng thư mục -->
-<button class="card" data-i="0" style="--h:195"><span class="pv"><span class="art"></span><img src="thumb-1.jpg" alt="" onerror="this.remove()"><span class="play" aria-hidden="true">▶</span><span class="see">Xem chi tiết →</span></span><h3>Festival OCOP Việt Nam 2026: Khát vọng từ truyền thống - Bứt phá đến tương lai</h3><span class="mono">Video trình chiếu 2026</span></button>
-<!-- THAY THUMBNAIL DỰ ÁN 2: đặt file thumb-2.jpg (tỉ lệ 16:10, chụp từ video thật) cùng thư mục -->
-<button class="card" data-i="1" style="--h:215"><span class="pv"><span class="art"></span><img src="thumb-2.jpg" alt="" onerror="this.remove()"><span class="play" aria-hidden="true">▶</span><span class="see">Xem chi tiết →</span></span><h3>Nhìn lại hành trình đi tìm Đại sứ OCOP TP.HCM 2026</h3><span class="mono">Video trình chiếu 2026</span></button>
-</div>
+<div id="list"></div>
+<div class="card rv" id="empty" hidden><p></p><a class="btn main" href="#contact"></a></div>
 <div class="card more rv"><p>Các chuyên đề phóng sự &amp; video báo chí khác đang được tổng hợp...</p><a class="btn mag" href="#contact">Liên hệ xem thêm</a></div>
 </section>
 
@@ -339,12 +444,16 @@ body.intro #scrub{display:none}
 
 <section id="contact" style="text-align:center">
 <h2 class="rv" style="font-size:clamp(2.4rem,7vw,5rem)">Cùng tạo ra <em>dự án tiếp theo</em></h2>
-<div class="rv"><div class="mail"><button id="addr">phongtg0693@gmail.com</button><button class="cp" id="copy">Sao chép</button><a class="send" href="mailto:phongtg0693@gmail.com">Gửi mail ↗</a></div></div><br>
+<div class="rv"><div class="mail"><button id="addr">phongtg0693@gmail.com</button><button class="cp" id="copy">Sao chép</button><a class="send" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=phongtg0693@gmail.com" target="_blank" rel="noopener">Gửi mail ↗</a></div></div><br>
 <div class="row rv" style="justify-content:center"><a class="btn soc" style="--b:#1877F2" href="https://www.facebook.com/naruphong" target="_blank" rel="noopener"><svg viewBox="0 0 320 512" aria-hidden="true"><path d="M279.14 288l14.22-92.66h-88.91v-60.13c0-25.35 12.42-50.06 52.24-50.06h40.42V6.26S260.43 0 225.36 0c-73.22 0-121.08 44.38-121.08 124.72v70.62H22.89V288h81.39v224h100.17V288z"/></svg>Facebook</a><a class="btn soc" style="--b:#0A66C2" href="https://www.linkedin.com/in/naruphong/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>LinkedIn</a><button class="btn soc" style="--b:#0068FF" id="zl"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 2.5C6.75 2.5 2.5 6.3 2.5 11c0 2.5 1.2 4.7 3.2 6.2L4.9 21l3.9-1.9c1 .3 2 .4 3.2.4 5.25 0 9.5-3.8 9.5-8.5S17.25 2.5 12 2.5zM8 7h8v1.7l-5.4 5H16v1.7H8v-1.7l5.4-5H8z"/></svg>Zalo</button></div>
 </section>
 </main>
-<footer class="mono">© 2026 Trường Phong</footer>
+<footer class="mono">© Trường Phong</footer>
 <dialog id="dlg" aria-label="Chi tiết dự án"><div id="body"></div></dialog>
+<dialog id="sdlg" aria-labelledby="sk-t">
+<div class="sk-top"><span class="mono" id="sk-k"></span><button id="sk-x" aria-label="Đóng">✕</button></div>
+<div class="sk-body"><div class="sk-img" id="sk-img"></div><h3 id="sk-t"></h3><p id="sk-d"></p><ul id="sk-p"></ul></div>
+<div class="sk-nav"><button id="sk-prev"></button><button id="sk-next"></button></div></dialog>
 <dialog id="zdlg" aria-label="Liên hệ qua Zalo"><div class="zalo">
 <button class="x" aria-label="Đóng">✕</button>
 <h3>Liên hệ qua Zalo</h3>
@@ -367,19 +476,36 @@ addEventListener('pageshow', e => { if (e.persisted) window.scrollTo(0, 0); });
 
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 // Nội dung popup của từng dự án (s: câu chuyện, r: vai trò, k: công cụ)
-const P=[
-{t:'Festival OCOP Việt Nam 2026: Khát vọng từ truyền thống - Bứt phá đến tương lai',c:'Video trình chiếu',y:'2026',d:'Trình chiếu cho >1000 khán giả tại Phố đi bộ Nguyễn Huệ.',u:'https://drive.google.com/file/d/1ZU7QabYXo9Cazar_ZnF6vZG2kA94_OQE/view?usp=sharing',h:35,img:''},
-{t:'Nhìn lại hành trình đi tìm Đại sứ OCOP TP.HCM 2026',c:'Video trình chiếu',y:'2026',d:'Trình chiếu cho >100 khán giả tại Cuộc thi Đại sứ OCOP.',u:'https://drive.google.com/file/d/1Limj3vWIS9iZ2WdolQ443Z3rIQ44r-bc/view?usp=sharing',h:345}];
-$('#tabs').innerHTML=['Tất cả',...new Set(P.map(p=>p.c))].map((c,i)=>`<button aria-pressed="${!i}" data-c="${i?c:''}">${c}</button>`).join('');
-$('#tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;$$('#tabs button').forEach(x=>x.setAttribute('aria-pressed',x==b));$$('#list .card').forEach(c=>{const show=!b.dataset.c||P[c.dataset.i].c==b.dataset.c;c.style.display=show?'':'none';if(show&&!calm)c.animate([{opacity:0,transform:'scale(.97)'},{opacity:1,transform:'none'}],200)})};
+let P=[],loaded=false;
+const PT={vi:['Tất cả','Xem chi tiết →','Các dự án đang được cập nhật...','Liên hệ'],en:['All','View details →','Projects are being updated...','Get in touch'],zh:['全部','查看详情 →','项目正在更新中……','联系我'],ja:['すべて','詳細を見る →','作品は現在更新中です…','お問い合わせ'],ko:['전체','자세히 보기 →','프로젝트를 업데이트하고 있습니다...','연락하기']};
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
+// Giá trị có thể là chuỗi hoặc {vi,en,zh,ja,ko}
+const loc=v=>v&&typeof v==='object'&&!Array.isArray(v)?(v[lang]||v.vi||v.en||''):Array.isArray(v)?v.join(', '):(v??'');
+const pick=(p,...k)=>{for(const x of k)if(p[x]!=null&&p[x]!=='')return p[x];return''};
+const safe=u=>/^(https?:\/\/|[^:]*$)/i.test(u)?u:'';
+let filter='';
+const renderProjects=()=>{const t=PT[lang]||PT.vi,none=loaded&&!P.length;
+ $('#empty').hidden=!none;$('#empty p').textContent=t[2];$('#empty a').textContent=t[3];
+ $('.card.more').hidden=$('#tabs').hidden=!P.length;
+ const cats=new Map(P.map(p=>[p.key,loc(p.c)]).filter(x=>x[0]));
+ $('#tabs').innerHTML=[['',t[0]],...cats].map(([k,n])=>`<button aria-pressed="${k===filter}" data-c="${esc(k)}">${esc(n)}</button>`).join('');
+ $('#list').innerHTML=P.map((p,i)=>`<button class="card" data-i="${i}" style="--h:${+p.h||195+i*40}"${filter&&p.key!==filter?' hidden':''}><span class="pv"><span class="art"></span>${p.img?`<img src="${esc(p.img)}" alt="" onerror="this.remove()">`:''}<span class="play" aria-hidden="true">▶</span><span class="see">${t[1]}</span></span><h3>${esc(loc(p.t))}</h3><span class="mono">${esc([loc(p.c),p.y].filter(Boolean).join(' '))}</span></button>`).join('');
+ $$('#list .card').forEach(spot)};
+const loadProjects=async()=>{try{const r=await fetch('projects.json',{cache:'no-store'});if(!r.ok)throw r.status;const j=await r.json();
+  P=(Array.isArray(j)?j:j.projects||[]).filter(p=>p&&!['visible','show','enabled','published','active'].some(k=>p[k]===false||p[k]==='false')&&!p.hidden)
+   .map(p=>{const c=pick(p,'category','c');return{t:pick(p,'title','t','name'),c,key:typeof c==='object'?c.vi||c.en||'':String(c),y:pick(p,'year','y'),d:pick(p,'description','desc','d'),s:pick(p,'story','s'),r:pick(p,'role','r'),k:pick(p,'tools','k'),u:safe(String(pick(p,'url','u','link','video'))),img:safe(String(pick(p,'thumbnail','thumb','image','img'))),h:p.h}}).filter(p=>loc(p.t))}
+ catch(e){console.warn('Không đọc được projects.json:',e);P=[]}
+ loaded=true;renderProjects()};
+$('#tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;filter=b.dataset.c;$$('#tabs button').forEach(x=>x.setAttribute('aria-pressed',x==b));$$('#list .card').forEach(c=>{const show=!filter||P[c.dataset.i].key===filter;c.hidden=!show;if(show&&!calm)c.animate([{opacity:0,transform:'scale(.97)'},{opacity:1,transform:'none'}],200)})};
 $('#list').onclick=e=>{const c=e.target.closest('.card');if(!c)return;const p=P[c.dataset.i];
 // THAY bằng câu chuyện, vai trò, công cụ thật của từng dự án
-$('#body').innerHTML=`<button id="x" aria-label="Đóng" style="justify-self:end">✕</button><span class="mono">${c.querySelector('.mono').textContent}</span><h3>${c.querySelector('h3').textContent}</h3><p>${M[lang][9+ +c.dataset.i]||p.d}</p><p><b>${M[lang][4]}:</b> ${p.s||M[lang][7]}<br><b>${M[lang][5]}:</b> ${p.r||'Video Editor'}<br><b>${M[lang][6]}:</b> ${p.k||M[lang][7]}</p>${p.u?`<a class="btn main" href="${p.u}" target="_blank" rel="noopener">${M[lang][8]}</a>`:''}`;
+$('#body').innerHTML=`<button id="x" aria-label="Đóng" style="justify-self:end">✕</button><span class="mono">${c.querySelector('.mono').innerHTML}</span><h3>${esc(loc(p.t))}</h3>${p.d?`<p>${esc(loc(p.d))}</p>`:''}<p><b>${M[lang][4]}:</b> ${esc(loc(p.s)||M[lang][7])}<br><b>${M[lang][5]}:</b> ${esc(loc(p.r)||'Video Editor')}<br><b>${M[lang][6]}:</b> ${esc(loc(p.k)||M[lang][7])}</p>${p.u?`<a class="btn main" href="${esc(p.u)}" target="_blank" rel="noopener">${M[lang][8]}</a>`:''}`;
 $('#x').onclick=()=>$('#dlg').close();$('#dlg').showModal()};
 $('#dlg').onclick=e=>{if(e.target==e.currentTarget)e.currentTarget.close()};
 
 
-$$('.card').forEach(c=>c.onpointermove=e=>{const r=c.getBoundingClientRect();c.style.setProperty('--x',e.clientX-r.left+'px');c.style.setProperty('--y',e.clientY-r.top+'px')});
+function spot(c){c.onpointermove=e=>{const r=c.getBoundingClientRect();c.style.setProperty('--x',e.clientX-r.left+'px');c.style.setProperty('--y',e.clientY-r.top+'px')}}
+$$('.card').forEach(spot);
 if(!calm)$$('.mag').forEach(b=>{b.onpointermove=e=>{if(e.pointerType!='mouse')return;const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.15}px,${(e.clientY-r.top-r.height/2)*.3}px)`};b.onpointerleave=()=>b.style.transform=''});
 
 const see=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target;see.unobserve(el);el.classList.add('in');const n=el.querySelector('[data-n]');if(n&&!calm){if(+n.dataset.n>=1000)sfx.count();let t0;const step=t=>{t0??=t;const k=Math.min((t-t0)/(+n.dataset.n>=1000?1200:1400),1);n.textContent=(n.dataset.p||'')+Math.round(n.dataset.n*(1-(1-k)**3));if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)}}),{threshold:.1});
@@ -391,11 +517,43 @@ $$('main section').forEach(s=>spy.observe(s));
 const root=document.documentElement;
 try{if(localStorage.theme=='light')root.classList.add('light')}catch(e){}
 const paintEcl=()=>$$('.ecl').forEach(e=>e.setAttribute('aria-pressed',!root.classList.contains('light')));
-const toggleTheme=btn=>{const l=root.classList.toggle('light'),r=btn.getBoundingClientRect();
+let isLight=root.classList.contains('light'),vt=null,anim=null;
+const setTheme=l=>{root.classList.toggle('light',l);root.classList.toggle('sw-light',l);paintEcl();$('meta[name=theme-color]').content=l?'#FAFAFA':'#09090B'};
+setTheme(isLight);
+const wipe=(x,y)=>{const target=isLight,own=[];let closing=false;
+ const R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+ root.classList.add('vt');
+ const t=vt=document.startViewTransition(()=>setTheme(target));
+ // đổi DOM về đúng trạng thái đang thấy rồi mới đóng chuyển cảnh, nên không chớp
+ const settle=()=>{if(closing)return;closing=true;setTheme(isLight);requestAnimationFrame(()=>requestAnimationFrame(()=>t.skipTransition()))};
+ t.ready.then(()=>{
+  own.push(root.animate({opacity:[1,1]},{duration:60000,pseudoElement:'::view-transition-group(root)'})); // giữ chuyển cảnh mở
+  if(isLight!==target)return settle();
+  const a=anim=root.animate({clipPath:[`circle(0px at ${x}px ${y}px)`,`circle(${R}px at ${x}px ${y}px)`]},{duration:750,easing:'cubic-bezier(0.22,1,0.36,1)',fill:'both',pseudoElement:'::view-transition-new(root)'});
+  own.push(a);a.onfinish=settle;a.closing=()=>closing}).catch(()=>{});
+ t.finished.finally(()=>{own.forEach(o=>o.cancel());vt=anim=null;if(isLight!==root.classList.contains('light')&&!document.hidden)return wipe(x,y);setTheme(isLight);root.classList.remove('vt')})};
+const toggleTheme=btn=>{const l=isLight=!isLight,r=btn.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;
  try{localStorage.theme=l?'light':'dark'}catch(e){}
- paintEcl();$('meta[name=theme-color]').content=l?'#FAFAFA':'#09090B';
- sfx.eclipse(!l);dispatchEvent(new CustomEvent('eclipse',{detail:{x:r.left+r.width/2,y:r.top+r.height/2,dark:!l}}))};
-$$('.ecl').forEach(e=>e.onclick=()=>toggleTheme(e));paintEcl();
+ sfx.eclipse(!l);
+ if(calm||!document.startViewTransition){root.classList.add('vt');setTheme(l);requestAnimationFrame(()=>requestAnimationFrame(()=>root.classList.remove('vt')));return}
+ if(!vt)return wipe(x,y);
+ // bấm giữa chừng: đảo chiều vòng tròn đang chạy
+ if(anim&&!anim.closing()){root.classList.toggle('sw-light',l);paintEcl();const at=anim.currentTime;anim.reverse();if(at<=0)anim.currentTime=0}};
+// Bấm hoặc kéo mặt trăng. Bắt ở window + dò tọa độ vì khi view transition đang chạy, sự kiện rơi vào <html>
+let drag=null;
+const hit=e=>e.target.closest?.('.ecl')||(e.target===root&&!$('dialog[open]')&&$$('.ecl').find(b=>{const r=b.getBoundingClientRect();return r.width&&getComputedStyle(b).visibility!=='hidden'&&e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom}));
+addEventListener('pointerdown',e=>{if(e.button||!e.isPrimary||drag)return;const b=hit(e);if(!b)return;e.preventDefault();
+ const h=b.offsetHeight,base=isLight?0:h;drag={b,id:e.pointerId,x0:e.clientX,h,base,pos:base,moved:false,moon:b.querySelector('.moon')};
+ try{b.setPointerCapture(e.pointerId)}catch(_){}},true);
+addEventListener('pointermove',e=>{const d=drag;if(!d||e.pointerId!==d.id)return;const dx=e.clientX-d.x0;if(!d.moved&&Math.abs(dx)<4)return;
+ d.moved=true;d.pos=Math.max(0,Math.min(d.h,d.base+dx));d.moon.style.transition='none';d.moon.style.transform=`translateX(${d.pos}px)`},true);
+const release=e=>{const d=drag;if(!d||e.pointerId!==d.id)return;drag=null;
+ const flip=e.type==='pointerup'&&(!d.moved||(d.pos<d.h/2)!==isLight);
+ d.moon.style.transition='';void d.moon.offsetWidth;
+ if(flip)toggleTheme(d.b);d.moon.style.transform=''};
+addEventListener('pointerup',release,true);addEventListener('pointercancel',release,true);
+$$('.ecl').forEach(e=>e.onclick=ev=>{if(!ev.detail)toggleTheme(e)}); // bàn phím
+paintEcl();
 
 
 let timer;
@@ -403,6 +561,9 @@ const host=()=>$('dialog[open]')||document.body;
 const toast=m=>{const t=$('#toast');host().append(t);t.textContent=m;t.offsetWidth;t.classList.add('on');clearTimeout(timer);timer=setTimeout(()=>t.classList.remove('on'),2600)};
 const copy=async(v,msg)=>{let ok=true;try{await navigator.clipboard.writeText(v)}catch(e){const a=document.createElement('textarea');a.value=v;host().append(a);a.select();ok=document.execCommand('copy');a.remove()}if(ok)sfx.ok();toast(ok?M[lang][msg]:M[lang][2]+v);return ok};
 $('#copy').onclick=$('#addr').onclick=async()=>{if(!await copy('phongtg0693@gmail.com',0))return;const b=$('#copy');b.textContent=M[lang][3];b.classList.add('done');setTimeout(()=>{b.innerHTML=translations[lang][20];b.classList.remove('done')},2000)};
+$('.send').addEventListener('click',e=>{if(!matchMedia('(hover:hover) and (pointer:fine)').matches||e.ctrlKey||e.metaKey||e.shiftKey)return;
+ const w=window.open(e.currentTarget.href,'gmailCompose',`popup,width=640,height=640,left=${Math.round(screenX+(outerWidth-640)/2)},top=${Math.round(screenY+(outerHeight-640)/2)}`);
+ if(w){e.preventDefault();try{w.opener=null}catch(_){}w.focus()}});
 $('#zcopy').onclick=()=>copy('0358424539',1);
 $('#zl').onclick=()=>$('#zdlg').showModal();
 $('#zdlg').onclick=e=>{if(e.target==e.currentTarget||e.target.closest('.x'))e.currentTarget.close()};
@@ -410,15 +571,15 @@ $('#zdlg').onclick=e=>{if(e.target==e.currentTarget||e.target.closest('.x'))e.cu
 const S=['.badge','.copy>p','h1','.copy .row a','.scroll','section>h2','.about h3','.about p','.stat p','.skills .mono','.skills ul:first-of-type li','.quote h3','#tabs button','.see','#list h3','#list .mono','.more p','.more a','.step h3','.step p','.cp','.send','#zdlg h3','.qr span','#zcopy','#zdlg a'];
 const els=S.map(s=>$$(s));els.forEach((g,i)=>g.forEach(e=>e.dataset.i18n=i));
 const translations={vi:els.map(g=>g.map(e=>e.innerHTML)),
-en:['<i></i>Open for new projects','Lê Trường Phong · Video Editor &amp; Videographer','Turning complex stories into <em>clear</em>, <em>compelling</em> video.',['View projects','Contact'],'Scroll ↓',['About me &amp; <em>highlights</em>','Selected <em>work</em>','From footage to <em>story</em>','Let’s create <em>what’s next</em>'],'Hi, I’m Trường Phong.','I’m Lê Trường Phong, a video editor and camera operator in journalism and digital media with 2 years of experience. My strengths are field shooting, handling large volumes of footage, building tight pacing, and combining sound with infographics so that reports, short documentaries, talk shows and analysis videos are easy to follow while staying accurate.',['<b>years of experience</b><br>News and digital media video','viewers at the Nguyễn Huệ Walking Street screening'],['Expertise','Tools'],['Field shooting','News report editing','Short film editing','Motion Graphics'],'“A good edit is one where viewers <em>stop noticing</em> the cuts and are completely drawn into the story.”',['All','Presentation videos'],'View details →',['Vietnam OCOP Festival 2026: Aspiration from tradition, breakthrough to the future','Looking back on the search for the HCMC OCOP Ambassador 2026'],'Presentation video 2026','More news features and journalism videos are being compiled…','Ask to see more',['Shoot &amp; sort footage','Build the rhythm','Sound &amp; graphics','Accuracy check'],['Shooting on location, working through lots of footage and keeping what the story truly needs.','Shaping a tight narrative that keeps viewers to the end.','Making in-depth content easier to grasp.','Keeping information accurate before delivery.'],'Copy','Send email ↗','Contact via Zalo','Zalo QR code','Copy Zalo number','Open in Zalo app'],
-zh:['<i></i>欢迎新项目合作','Lê Trường Phong · 视频剪辑师兼摄像师','把复杂的故事，剪成<em>清晰</em>又<em>动人</em>的视频。',['查看作品','联系我'],'向下滚动 ↓',['关于我与<em>足迹</em>','精选<em>作品</em>','从素材到<em>故事</em>','一起打造<em>下一个作品</em>'],'你好，我是 Trường Phong。','我是 Lê Trường Phong，专注新闻与数字媒体的视频剪辑师兼摄像师，拥有 2 年经验。我擅长现场拍摄、处理大量素材、构建紧凑节奏，并结合声音与信息图表，让深度报道、短纪录片、访谈节目和分析视频更易理解，同时保持内容准确。',['<b>年经验</b><br>新闻与数字媒体视频','名观众观看了阮惠步行街的放映'],['专业领域','工具'],['现场拍摄','新闻报道剪辑','短片剪辑','动态图形'],'“好的剪辑，是让观众<em>不再留意</em>剪辑技巧，完全沉浸在故事里。”',['全部','展映视频'],'查看详情 →',['2026 越南 OCOP 节：源于传统的抱负，迈向未来的突破','回顾：寻找 2026 胡志明市 OCOP 大使之旅'],'展映视频 2026','其他新闻专题与报道视频正在整理中……','联系查看更多',['拍摄与筛选素材','构建剪辑节奏','声音与图表','核查准确性'],['现场拍摄，处理大量素材，留下故事真正需要的内容。','编排紧凑的叙事，让观众看到最后。','让深度内容更容易理解。','交付前确保信息准确无误。'],'复制','发邮件 ↗','通过 Zalo 联系','Zalo 二维码','复制 Zalo 号码','在 Zalo 应用中打开'],
-ja:['<i></i>新規案件を受付中','Lê Trường Phong · 映像編集者・ビデオグラファー','複雑な物語を、<em>わかりやすく</em><em>引き込まれる</em>映像に。',['作品を見る','お問い合わせ'],'スクロール ↓',['私について・<em>実績</em>','主な<em>作品</em>','素材から<em>物語</em>へ','次の作品を<em>一緒に</em>'],'こんにちは、Trường Phong です。','Lê Trường Phong と申します。報道・デジタルメディア分野の映像編集者兼ビデオグラファーで、経験は2年です。現場撮影、大量の素材の処理、緊密なテンポづくりを得意とし、音声とインフォグラフィックを組み合わせて、ルポ、短編ドキュメンタリー、トーク番組、解説動画を正確かつわかりやすく伝えます。',['<b>年の経験</b><br>報道・デジタルメディア映像','人の観客がグエンフエ歩行者天国の上映を鑑賞'],['専門分野','ツール'],['現場撮影','報道映像の編集','短編映像の編集','モーショングラフィックス'],'「良い編集とは、視聴者が<em>技術を意識せず</em>、物語に完全に引き込まれることです。」',['すべて','上映映像'],'詳しく見る →',['ベトナム OCOP フェスティバル 2026：伝統から生まれる志、未来への飛躍','2026年ホーチミン市 OCOP 大使を探す旅を振り返る'],'上映映像 2026','その他の報道特集・ニュース映像は現在まとめています…','もっと見る（お問い合わせ）',['撮影と素材選び','テンポの構築','音声と図解','正確性の確認'],['現場で撮影し、大量の素材から物語に本当に必要なものを選びます。','緊密な構成で、最後まで見てもらえる流れをつくります。','専門的な内容をわかりやすくします。','納品前に情報の正確さを確認します。'],'コピー','メール送信 ↗','Zalo で連絡','Zalo QRコード','Zalo 番号をコピー','Zalo アプリで開く'],
-ko:['<i></i>새 프로젝트를 받고 있습니다','Lê Trường Phong · 영상 편집자 겸 비디오그래퍼','복잡한 이야기를 <em>명료하고</em> <em>몰입감 있는</em> 영상으로.',['프로젝트 보기','연락하기'],'스크롤 ↓',['소개와 <em>발자취</em>','대표 <em>작업</em>','촬영본에서 <em>이야기</em>로','다음 작품을 <em>함께</em>'],'안녕하세요, Trường Phong입니다.','저는 Lê Trường Phong입니다. 보도·디지털 미디어 분야의 영상 편집자 겸 촬영자로 2년의 경력이 있습니다. 현장 촬영, 방대한 촬영본 처리, 탄탄한 편집 리듬에 강점이 있으며, 사운드와 인포그래픽을 결합해 르포, 단편 다큐멘터리, 토크쇼, 분석 영상을 정확하면서도 쉽게 전달합니다.',['<b>년 경력</b><br>보도·디지털 미디어 영상','명의 관객이 응우옌후에 보행자 거리 상영을 관람'],['전문 분야','도구'],['현장 촬영','보도 영상 편집','단편 영상 편집','모션 그래픽'],'“좋은 편집은 시청자가 <em>기술을 의식하지 않고</em> 이야기에 온전히 빠져드는 것입니다.”',['전체','상영 영상'],'자세히 보기 →',['2026 베트남 OCOP 축제: 전통에서 피어난 열망, 미래를 향한 도약','2026 호찌민시 OCOP 홍보대사를 찾는 여정 돌아보기'],'상영 영상 2026','그 밖의 보도 기획 및 뉴스 영상을 정리하고 있습니다…','문의하고 더 보기',['촬영과 소스 선별','편집 리듬 구성','사운드와 그래픽','정확성 검토'],['현장에서 촬영하고, 방대한 촬영본에서 이야기에 꼭 필요한 것만 고릅니다.','탄탄한 흐름으로 끝까지 보게 만듭니다.','깊이 있는 내용을 이해하기 쉽게 전달합니다.','납품 전에 정보의 정확성을 확인합니다.'],'복사','메일 보내기 ↗','Zalo로 연락하기','Zalo QR 코드','Zalo 번호 복사','Zalo 앱에서 열기']};
+en:['<i></i>Open for new projects','Lê Trường Phong · Video Editor &amp; Videographer','Turning complex stories into <em>clear</em>, <em>compelling</em> video.',['View projects','Contact'],'Scroll ↓',['About me &amp; <em>highlights</em>','Selected <em>work</em>','From footage to <em>story</em>','Let’s create <em>what’s next</em>'],'Hi, I’m Trường Phong.','I’m Lê Trường Phong, a video editor and camera operator in journalism and digital media with 2 years of experience. My strengths are field shooting, handling large volumes of footage, building tight pacing, and combining sound with infographics so that reports, short documentaries, talk shows and analysis videos are easy to follow while staying accurate.',['<b>years of experience</b><br>News and digital media video','viewers at the Nguyễn Huệ Walking Street screening'],['Expertise','Tools'],['Field shooting','News report editing','Short film editing','Motion Graphics'],'“A good edit is one where viewers <em>stop noticing</em> the cuts and are completely drawn into the story.”',['All','Presentation videos'],'View details →',['',''],'Presentation video 2026','More news features and journalism videos are being compiled…','Ask to see more',['Shoot &amp; sort footage','Build the rhythm','Sound &amp; graphics','Accuracy check'],['Shooting on location, working through lots of footage and keeping what the story truly needs.','Shaping a tight narrative that keeps viewers to the end.','Making in-depth content easier to grasp.','Keeping information accurate before delivery.'],'Copy','Send email ↗','Contact via Zalo','Zalo QR code','Copy Zalo number','Open in Zalo app'],
+zh:['<i></i>欢迎新项目合作','Lê Trường Phong · 视频剪辑师兼摄像师','把复杂的故事，剪成<em>清晰</em>又<em>动人</em>的视频。',['查看作品','联系我'],'向下滚动 ↓',['关于我与<em>足迹</em>','精选<em>作品</em>','从素材到<em>故事</em>','一起打造<em>下一个作品</em>'],'你好，我是 Trường Phong。','我是 Lê Trường Phong，专注新闻与数字媒体的视频剪辑师兼摄像师，拥有 2 年经验。我擅长现场拍摄、处理大量素材、构建紧凑节奏，并结合声音与信息图表，让深度报道、短纪录片、访谈节目和分析视频更易理解，同时保持内容准确。',['<b>年经验</b><br>新闻与数字媒体视频','名观众观看了阮惠步行街的放映'],['专业领域','工具'],['现场拍摄','新闻报道剪辑','短片剪辑','动态图形'],'“好的剪辑，是让观众<em>不再留意</em>剪辑技巧，完全沉浸在故事里。”',['全部','展映视频'],'查看详情 →',['',''],'展映视频 2026','其他新闻专题与报道视频正在整理中……','联系查看更多',['拍摄与筛选素材','构建剪辑节奏','声音与图表','核查准确性'],['现场拍摄，处理大量素材，留下故事真正需要的内容。','编排紧凑的叙事，让观众看到最后。','让深度内容更容易理解。','交付前确保信息准确无误。'],'复制','发邮件 ↗','通过 Zalo 联系','Zalo 二维码','复制 Zalo 号码','在 Zalo 应用中打开'],
+ja:['<i></i>新規案件を受付中','Lê Trường Phong · 映像編集者・ビデオグラファー','複雑な物語を、<em>わかりやすく</em><em>引き込まれる</em>映像に。',['作品を見る','お問い合わせ'],'スクロール ↓',['私について・<em>実績</em>','主な<em>作品</em>','素材から<em>物語</em>へ','次の作品を<em>一緒に</em>'],'こんにちは、Trường Phong です。','Lê Trường Phong と申します。報道・デジタルメディア分野の映像編集者兼ビデオグラファーで、経験は2年です。現場撮影、大量の素材の処理、緊密なテンポづくりを得意とし、音声とインフォグラフィックを組み合わせて、ルポ、短編ドキュメンタリー、トーク番組、解説動画を正確かつわかりやすく伝えます。',['<b>年の経験</b><br>報道・デジタルメディア映像','人の観客がグエンフエ歩行者天国の上映を鑑賞'],['専門分野','ツール'],['現場撮影','報道映像の編集','短編映像の編集','モーショングラフィックス'],'「良い編集とは、視聴者が<em>技術を意識せず</em>、物語に完全に引き込まれることです。」',['すべて','上映映像'],'詳しく見る →',['',''],'上映映像 2026','その他の報道特集・ニュース映像は現在まとめています…','もっと見る（お問い合わせ）',['撮影と素材選び','テンポの構築','音声と図解','正確性の確認'],['現場で撮影し、大量の素材から物語に本当に必要なものを選びます。','緊密な構成で、最後まで見てもらえる流れをつくります。','専門的な内容をわかりやすくします。','納品前に情報の正確さを確認します。'],'コピー','メール送信 ↗','Zalo で連絡','Zalo QRコード','Zalo 番号をコピー','Zalo アプリで開く'],
+ko:['<i></i>새 프로젝트를 받고 있습니다','Lê Trường Phong · 영상 편집자 겸 비디오그래퍼','복잡한 이야기를 <em>명료하고</em> <em>몰입감 있는</em> 영상으로.',['프로젝트 보기','연락하기'],'스크롤 ↓',['소개와 <em>발자취</em>','대표 <em>작업</em>','촬영본에서 <em>이야기</em>로','다음 작품을 <em>함께</em>'],'안녕하세요, Trường Phong입니다.','저는 Lê Trường Phong입니다. 보도·디지털 미디어 분야의 영상 편집자 겸 촬영자로 2년의 경력이 있습니다. 현장 촬영, 방대한 촬영본 처리, 탄탄한 편집 리듬에 강점이 있으며, 사운드와 인포그래픽을 결합해 르포, 단편 다큐멘터리, 토크쇼, 분석 영상을 정확하면서도 쉽게 전달합니다.',['<b>년 경력</b><br>보도·디지털 미디어 영상','명의 관객이 응우옌후에 보행자 거리 상영을 관람'],['전문 분야','도구'],['현장 촬영','보도 영상 편집','단편 영상 편집','모션 그래픽'],'“좋은 편집은 시청자가 <em>기술을 의식하지 않고</em> 이야기에 온전히 빠져드는 것입니다.”',['전체','상영 영상'],'자세히 보기 →',['',''],'상영 영상 2026','그 밖의 보도 기획 및 뉴스 영상을 정리하고 있습니다…','문의하고 더 보기',['촬영과 소스 선별','편집 리듬 구성','사운드와 그래픽','정확성 검토'],['현장에서 촬영하고, 방대한 촬영본에서 이야기에 꼭 필요한 것만 고릅니다.','탄탄한 흐름으로 끝까지 보게 만듭니다.','깊이 있는 내용을 이해하기 쉽게 전달합니다.','납품 전에 정보의 정확성을 확인합니다.'],'복사','메일 보내기 ↗','Zalo로 연락하기','Zalo QR 코드','Zalo 번호 복사','Zalo 앱에서 열기']};
 const M={vi:['Đã sao chép email','Đã sao chép số Zalo','Chưa sao chép được: ','Đã chép ✓','Câu chuyện','Vai trò','Công cụ','đang cập nhật','Xem bản đầy đủ','','','Trang chủ','Về tôi','Dự án','Quy trình','Liên hệ','Sáng / Tối'],
-en:['Email copied','Zalo number copied','Could not copy: ','Copied ✓','Story','Role','Tools','coming soon','Watch full video','Screened for 1,000+ people at Nguyễn Huệ Walking Street.','Screened for 100+ people at the OCOP Ambassador contest.','Home','About','Work','Process','Contact','Light / Dark'],
-zh:['邮箱已复制','Zalo 号码已复制','复制失败：','已复制 ✓','项目故事','担任角色','使用工具','待更新','观看完整视频','在阮惠步行街为 1000 多名观众放映。','在 OCOP 大使大赛上为 100 多名观众放映。','首页','关于我','作品','流程','联系','浅色 / 深色'],
-ja:['メールをコピーしました','Zalo 番号をコピーしました','コピーできませんでした：','コピー済み ✓','ストーリー','担当','使用ツール','準備中','全編を見る','グエンフエ歩行者天国で1000人以上に上映。','OCOP大使コンテストで100人以上に上映。','ホーム','私について','作品','制作の流れ','お問い合わせ','ライト / ダーク'],
-ko:['이메일을 복사했습니다','Zalo 번호를 복사했습니다','복사하지 못했습니다: ','복사됨 ✓','스토리','역할','도구','준비 중','전체 영상 보기','응우옌후에 보행자 거리에서 1,000명 이상에게 상영했습니다.','OCOP 홍보대사 대회에서 100명 이상에게 상영했습니다.','홈','소개','프로젝트','작업 과정','연락처','라이트 / 다크']};
+en:['Email copied','Zalo number copied','Could not copy: ','Copied ✓','Story','Role','Tools','coming soon','Watch full video','Screened for 1,000+ people at Nguyễn Huệ Walking Street.','','Home','About','Work','Process','Contact','Light / Dark'],
+zh:['邮箱已复制','Zalo 号码已复制','复制失败：','已复制 ✓','项目故事','担任角色','使用工具','待更新','观看完整视频','在阮惠步行街为 1000 多名观众放映。','','首页','关于我','作品','流程','联系','浅色 / 深色'],
+ja:['メールをコピーしました','Zalo 番号をコピーしました','コピーできませんでした：','コピー済み ✓','ストーリー','担当','使用ツール','準備中','全編を見る','グエンフエ歩行者天国で1000人以上に上映。','','ホーム','私について','作品','制作の流れ','お問い合わせ','ライト / ダーク'],
+ko:['이메일을 복사했습니다','Zalo 번호를 복사했습니다','복사하지 못했습니다: ','복사됨 ✓','스토리','역할','도구','준비 중','전체 영상 보기','응우옌후에 보행자 거리에서 1,000명 이상에게 상영했습니다.','','홈','소개','프로젝트','작업 과정','연락처','라이트 / 다크']};
 let lang='vi';
 
 // ===== UI Micro-SFX (Web Audio API) =====
@@ -448,7 +609,7 @@ const play=fn=>{if(hasEntered&&on&&ctx)fn()};
 const snap=(freq,q,ms,vol,at)=>{const n=Math.round(ctx.sampleRate*ms/1000),b=ctx.createBuffer(1,n,ctx.sampleRate),d=b.getChannelData(0);
  for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*(1-i/n);
  const src=ctx.createBufferSource(),f=ctx.createBiquadFilter(),g=ctx.createGain();src.buffer=b;f.type='bandpass';f.frequency.value=freq;f.Q.value=q;g.gain.value=vol;
- src.connect(f).connect(g).connect(out);src.start(ctx.currentTime+at+.002);src.onended=()=>g.disconnect()};
+ src.connect(f).connect(g).connect(out);src.start(ctx.currentTime+at+.002);src.onended=()=>g.disconnect();return src};
 // quét nhiễu qua low-pass, tần số cắt trượt f0 → f1
 const sweep=(f0,f1,d,vol)=>{const t=ctx.currentTime+.005,n=Math.round(ctx.sampleRate*d),b=ctx.createBuffer(1,n,ctx.sampleRate),a=b.getChannelData(0);
  for(let i=0;i<n;i++)a[i]=Math.random()*2-1;
@@ -456,6 +617,17 @@ const sweep=(f0,f1,d,vol)=>{const t=ctx.currentTime+.005,n=Math.round(ctx.sample
  f.frequency.setValueAtTime(f0,t);f.frequency.exponentialRampToValueAtTime(f1,t+d);
  g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+d*.35);g.gain.exponentialRampToValueAtTime(.0001,t+d);
  src.connect(f).connect(g).connect(out);src.start(t);src.onended=()=>g.disconnect()};
+// Cinematic Sci-Fi Awakening (~850ms): pad trầm + harmonic cao lướt + gió không gian
+const awaken=()=>{const t=ctx.currentTime+.02,D=.85;
+ const env=(peak,att,dest=out)=>{const g=ctx.createGain();g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(peak,t+att);g.gain.exponentialRampToValueAtTime(.0001,t+D);g.connect(dest);return g};
+ const osc=(type,f0,f1,cent,g)=>{const o=ctx.createOscillator();o.type=type;o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(f1,t+D*.8);o.detune.value=cent;o.connect(g);o.start(t);o.stop(t+D+.05)};
+ const lp=ctx.createBiquadFilter();lp.type='lowpass';lp.frequency.value=1100;lp.connect(out);
+ [110,164.81,220,277.18].forEach((f,i)=>{const g=env(i?.09:.16,.25,lp);osc('sine',f,f,-6,g);osc('triangle',f,f,6,g)});
+ osc('sine',880,1318.5,0,env(.07,.35));osc('sine',1760,2637,4,env(.02,.45));
+ const n=Math.round(ctx.sampleRate*D),b=ctx.createBuffer(1,n,ctx.sampleRate),a=b.getChannelData(0);for(let i=0;i<n;i++)a[i]=Math.random()*2-1;
+ const src=ctx.createBufferSource(),f=ctx.createBiquadFilter();src.buffer=b;f.type='lowpass';f.frequency.setValueAtTime(180,t);f.frequency.exponentialRampToValueAtTime(600,t+D);
+ src.connect(f).connect(env(.22,.4));src.start(t)};
+let seq=[];
 const api={
   eclipse:dark=>{if(!on)return;unlock(true);if(!ctx)return;out.gain.value=VOL;
    if(dark){sweep(2600,110,.35,.55);tone(95,38,.35,.9);for(let i=0;i<6;i++)snap(2500+Math.random()*2500,5,5,1.1,.16+i*.032+Math.random()*.02)}
@@ -468,8 +640,11 @@ const api={
  count:()=>play(()=>{if(ctx.state!=='running')return;let at=0,gap=.03;
   for(let i=0;i<15;i++){snap(2600,3.5,6,2.2,at);at+=gap;gap*=1.12}
   snap(850,2,8,2.6,at)}),
+ decode:()=>{if(!on)return;unlock(true);if(!ctx)return;
+  const go=()=>{seq.forEach(n=>{try{n.stop()}catch(e){}});seq=[];for(let i=0;i<12;i++)seq.push(snap(3200+Math.random()*900,5,7,1.3,.02+i*.065))};
+  if(ctx.state==='running')go();else ctx.resume().then(go).catch(()=>{})},
  enter:sound=>{hasEntered=true;on=sound;mus=sound?(()=>{try{return localStorage.bgm!=='off'}catch(e){return true}})():false;try{localStorage.sfx=on?'on':'off';if(!sound)localStorage.bgm='off'}catch(e){}unlock();if(out)out.gain.value=on?VOL:0;api.paint();if(mus)bgmUp();
-  play(()=>{tone(130,55,.45,.75);tone(260,130,.3,.3)})},
+  play(awaken)},
  paint:()=>{const bm=$('#bgmb'),mw={vi:['Nhạc nền','Bật','Tắt',': '],en:['Music','On','Off',': '],zh:['背景音乐','开','关','：'],ja:['BGM','オン','オフ','：'],ko:['배경음악','켬','끔',': ']}[lang],mt=mw[0]+mw[3]+mw[mus?1:2];
   bm.dataset.tip=mt;bm.setAttribute('aria-label',mt);bm.setAttribute('aria-pressed',mus);bm.classList.toggle('muted',!mus);
   const b=$('#sfx'),w={vi:['Âm thanh','Bật','Tắt',': '],en:['Sound','On','Off',': '],zh:['音效','开','关','：'],ja:['サウンド','オン','オフ','：'],ko:['효과음','켬','끔',': ']}[lang],t=w[0]+w[3]+w[on?1:2];
@@ -484,7 +659,7 @@ addEventListener('click',e=>{
  if(el.id==='bgmb'){mus=!mus;try{localStorage.bgm=mus?'on':'off'}catch(e){}api.paint();if(mus)bgmUp();else bgmDown();api.flip();return}
  if(el.matches('#copy,#addr,#zcopy'))return; // đã có chime khi chép thành công
  if(el.matches('.ecl'))return; // công tắc có âm thanh riêng
-  if(el.matches('#lmenu [data-l]'))return api.flip();
+  if(el.matches('#lmenu [data-lang]'))return api.flip();
  if(el.tagName==='DIALOG'&&e.target!==el)return; // bấm vào nội dung popup thì im lặng
  api.pop()},true);
 $$('dialog').forEach(d=>d.addEventListener('cancel',api.pop)); // đóng bằng phím Esc
@@ -499,16 +674,45 @@ addEventListener('pointerover',e=>{if(e.pointerType!=='mouse')return;
  const el=e.target.closest('button,a,.skills li');if(el&&!el.contains(e.relatedTarget))api.tick()});
 return api})();
 const IN={vi:['Video Editor & Quay phim','Bắt đầu trải nghiệm','Vào không bật âm thanh'],en:['Video Editor & Videographer','Start the experience','Enter without sound'],zh:['视频剪辑师兼摄像师','开始体验','静音进入'],ja:['映像編集者・ビデオグラファー','体験を始める','音声なしで入る'],ko:['영상 편집자 겸 비디오그래퍼','체험 시작하기','소리 없이 입장']};
-const setLang=l=>{if(!translations[l])l='vi';lang=l;els.forEach((g,i)=>g.forEach((e,j)=>{const v=translations[l][i];e.innerHTML=Array.isArray(v)?v[j]:v}));
+const setLanguage=l=>{if(!translations[l])l='vi';lang=l;els.forEach((g,i)=>g.forEach((e,j)=>{const v=translations[l][i];e.innerHTML=Array.isArray(v)?v[j]:v}));
 $$('nav [data-tip]').forEach((e,i)=>{e.dataset.tip=M[l][11+i];e.setAttribute('aria-label',M[l][11+i])});
-root.lang=l;$('#lbtn b').textContent=l.toUpperCase();$$('#lmenu button,#ilang button').forEach(b=>b.setAttribute('aria-current',b.dataset.l==l));try{localStorage.lang=l}catch(e){}sfx.paint();$$('[data-in]').forEach(e=>e.textContent=IN[lang][e.dataset.in]);const g=$('#go');if(g)g.setAttribute('aria-label',IN[lang][1]);const th=$('#theme');th.dataset.tip=M[l][16];th.setAttribute('aria-label',M[l][16]);$('#lbtn').dataset.tip={vi:'Ngôn ngữ',en:'Language',zh:'语言',ja:'言語',ko:'언어'}[l];$('#lbtn').setAttribute('aria-label',$('#lbtn').dataset.tip)};
-const menu=open=>{$('#lmenu').hidden=!open;$('#lbtn').setAttribute('aria-expanded',open)};
+root.lang=l;renderProjects();$('#lbtn b').textContent=l.toUpperCase();$$('#lmenu button,#ilang button').forEach(b=>{b.classList.remove('active');b.style.color='';const on=b.dataset.lang===l;if(on)b.classList.add('active');b.setAttribute('aria-current',on)});try{localStorage.lang=l}catch(e){}sfx.paint();$$('[data-in]').forEach(e=>e.textContent=IN[lang][e.dataset.in]);const g=$('#go');if(g)g.setAttribute('aria-label',IN[lang][1]);const th=$('#theme');th.dataset.tip=M[l][16];th.setAttribute('aria-label',M[l][16]);$('#lbtn').dataset.tip={vi:'Ngôn ngữ',en:'Language',zh:'语言',ja:'言語',ko:'언어'}[l];$('#lbtn').setAttribute('aria-label',$('#lbtn').dataset.tip)};
+let menuT;const menu=open=>{clearTimeout(menuT);$$('#lmenu button').forEach(b=>b.classList.remove('ping'));$('#lmenu').hidden=!open;$('#lbtn').setAttribute('aria-expanded',open)};
 $('#lbtn').onclick=()=>menu($('#lmenu').hidden);
-$('#lmenu').onclick=e=>{const b=e.target.closest('[data-l]');if(b){setLang(b.dataset.l);menu(false)}};
-$('#ilang').onclick=e=>{const b=e.target.closest('[data-l]');if(b)setLang(b.dataset.l)};
+$('#lmenu').onclick=e=>{const b=e.target.closest('[data-lang]');if(b){setLanguage(b.dataset.lang);menuT=setTimeout(()=>menu(false),320)}};
+$('#ilang').onclick=e=>{const b=e.target.closest('[data-lang]');if(b)setLanguage(b.dataset.lang)};
 addEventListener('click',e=>{if(!e.target.closest('.lang'))menu(false)});
 addEventListener('keydown',e=>{if(e.key=='Escape')menu(false)});
-let saved;try{saved=localStorage.lang}catch(e){}setLang(saved||'vi');
+let saved;try{saved=localStorage.lang}catch(e){}setLanguage(saved||'vi');loadProjects();
+// ===== Modal Chuyên môn & Công cụ =====
+// Thêm bản dịch: tr:{en:{d:'...',p:['..','..','..']}}; thiếu thì dùng tiếng Việt
+const SKILL_DETAILS={
+"quay-phim":{"img": "skills/quay-phim.jpg", "d": "Trực tiếp ghi hình tại hiện trường sự kiện, phóng sự dân sinh và phỏng vấn nhân vật — đảm bảo hình ảnh ổn định, bố cục rõ ràng và lấy đủ cảnh nối (B-roll) phục vụ câu chuyện.", "p": ["Lấy nét & ánh sáng nhanh thực tế", "Thu âm sạch hiện trường", "Chọn góc máy sẵn cho khâu dựng"]},
+"phong-su":{"img": "skills/dung-phong-su.jpg", "d": "Chuyên xử lý khối lượng tư liệu lớn của các đề tài báo chí dài hơi, sắp xếp mạch kể chuyện chặt chẽ, logic và giữ nguyên tính chính xác của thông tin.", "p": ["Giữ nhịp cảm xúc dài hơi", "Cắt gọn phỏng vấn không mất ý", "Kiểm soát chặt âm thanh & phụ đề"]},
+"phim-ngan":{"img": "skills/dung-phim-ngan.jpg", "d": "Cô đọng thông tin trọng tâm vào 30–90 giây cho video mạng xã hội và clip trình chiếu, ưu tiên 3 giây mở đầu cuốn hút và nhịp cắt dứt khoát.", "p": ["Hook mở đầu giữ chân người xem", "Nhịp dựng bắt tai theo nhạc/voice", "Tối ưu khung dọc và ngang"]},
+"motion":{"img": "skills/motion-graphics.jpg", "d": "Thiết kế chữ chuyển động, lower-third, đồ họa số liệu và thẻ thông tin trực quan giúp nội dung báo chí phức tạp trở nên dễ nhìn và chuyên nghiệp hơn.", "p": ["Trực quan hóa số liệu & quy trình", "Đồng bộ màu sắc, font theo chuyên đề", "Chuyển động gọn, không rối mắt"]},
+"capcut":{"img": "skills/capcut.jpg", "d": "Công cụ dựng phim chủ lực hàng ngày để xử lý nhanh tiến độ báo chí — từ cắt thô, xử lý âm thanh, chỉnh màu cơ bản đến xuất phụ đề và hiệu ứng chuyển động mượt mà.", "p": ["Dựng nhanh chuẩn deadline", "Xử lý audio & tách tạp âm tốt", "Tối ưu keyframe Motion cơ bản"]},
+"canva":{"img": "skills/canva.jpg", "d": "Dùng để thiết kế nhanh ảnh bìa (thumbnail), slide trình chiếu, thẻ tên, khung đồ họa và các thành phần minh họa sạch sẽ trước khi đưa vào timeline video.", "p": ["Thiết kế thumbnail hút mắt", "Dựng layout đồ họa thống nhất", "Phối màu và typography gọn gàng"]},
+"gemini":{"img": "skills/gemini.jpg", "d": "Trợ lý AI hỗ trợ nghiên cứu nhanh bối cảnh đề tài, lên ý tưởng góc khai thác, soát lỗi câu chữ, dịch đa ngôn ngữ và tối ưu quy trình làm việc.", "p": ["Tổng hợp & kiểm tra thông tin nhanh", "Gợi ý cấu trúc kịch bản mạch lạc", "Hỗ trợ chuyển ngữ tự nhiên"]},
+"claude":{"img": "skills/claude.jpg", "d": "Công cụ đồng hành trong việc tạo các hiệu ứng Motion Graphics và xây dựng giao diện trang web tương tác — điển hình chính là toàn bộ trang portfolio bạn đang xem.", "p": ["Hỗ trợ tạo hiệu ứng Motion Graphics", "Xây dựng giao diện & tương tác web", "Biến ý tưởng thị giác thành sản phẩm chạy thật"]}};
+const SKILL_TR={"quay-phim":{"en":{"d":"On-location filming of events, community news stories and interviews, with steady shots, clear composition and enough B-roll to carry the story.","p":["Quick, practical focus and lighting","Clean location audio","Camera angles chosen with the edit in mind"]},"zh":{"d":"在现场拍摄活动、民生报道和人物采访，确保画面稳定、构图清晰，并拍足服务于叙事的空镜与衔接镜头（B-roll）。","p":["现场快速对焦与布光","干净的现场收音","拍摄时就为剪辑选好机位"]},"ja":{"d":"イベント、生活密着の報道、インタビューを現場で撮影。安定した映像と明快な構図を保ち、物語に必要なインサート（Bロール）もしっかり押さえます。","p":["現場に即した素早いピント合わせと照明","クリアな現場音声の収録","編集を見据えたアングル選び"]},"ko":{"d":"행사 현장, 생활 밀착 보도, 인물 인터뷰를 직접 촬영합니다. 안정적인 화면과 명확한 구도를 유지하고, 이야기에 필요한 보조 컷(B-roll)을 충분히 확보합니다.","p":["현장에 맞춘 빠른 초점과 조명","깨끗한 현장 녹음","편집을 고려한 카메라 앵글 선택"]}},"phong-su":{"en":{"d":"Handling large volumes of footage for in-depth news topics, building a tight, logical narrative while keeping the information accurate.","p":["Sustaining emotional rhythm over longer pieces","Trimming interviews without losing meaning","Careful control of audio and subtitles"]},"zh":{"d":"处理长篇深度新闻选题的大量素材，梳理出紧凑、有逻辑的叙事线，同时保持信息准确。","p":["在长篇中保持情绪节奏","精简采访而不丢失原意","严格把控声音与字幕"]},"ja":{"d":"長尺の報道テーマで大量の素材を扱い、情報の正確さを保ちながら、緻密で筋の通った構成に仕上げます。","p":["長尺でも途切れない感情のリズム","意図を損なわないインタビューの整理","音声と字幕の丁寧な管理"]},"ko":{"d":"긴 호흡의 보도 주제에서 방대한 촬영본을 다루며, 정보의 정확성을 지키면서 탄탄하고 논리적인 흐름을 구성합니다.","p":["긴 분량에서도 이어지는 감정의 리듬","의미를 살린 인터뷰 압축","음향과 자막의 꼼꼼한 관리"]}},"phim-ngan":{"en":{"d":"Condensing key information into 30–90 seconds for social media videos and screening clips, with a gripping first three seconds and decisive cuts.","p":["An opening hook that keeps viewers watching","Catchy pacing that follows music or voice-over","Optimised for vertical and horizontal frames"]},"zh":{"d":"将核心信息浓缩为 30–90 秒的社交媒体视频和展映短片，重视抓人的前 3 秒与干脆利落的剪辑节奏。","p":["开场钩子留住观众","跟随音乐或配音的抓耳节奏","适配竖屏与横屏"]},"ja":{"d":"要点を30〜90秒に凝縮し、SNS動画や上映用クリップを制作。最初の3秒の引きと歯切れのよいカットを重視します。","p":["視聴者を引き留める冒頭のフック","音楽やナレーションに合わせた心地よいテンポ","縦型・横型の両画面に最適化"]},"ko":{"d":"핵심 정보를 30~90초로 압축해 SNS 영상과 상영용 클립을 만듭니다. 시선을 끄는 첫 3초와 군더더기 없는 컷을 중시합니다.","p":["시청자를 붙잡는 오프닝 훅","음악과 내레이션에 맞춘 리듬감 있는 편집","세로·가로 화면 최적화"]}},"motion":{"en":{"d":"Designing animated text, lower-thirds, data graphics and info cards that make complex news content easier to follow and more professional.","p":["Visualising data and processes","Colours and fonts matched to each series","Clean motion that never clutters the frame"]},"zh":{"d":"设计动态文字、人名条（lower-third）、数据图表和信息卡，让复杂的新闻内容更易看懂、更显专业。","p":["数据与流程可视化","按专题统一配色与字体","动效简洁，不干扰视线"]},"ja":{"d":"テロップアニメーション、人物名のローワーサード、データグラフィック、情報カードを制作し、複雑な報道内容を見やすくプロらしい仕上がりにします。","p":["データや流れの可視化","特集ごとに色とフォントを統一","すっきりとして目が疲れない動き"]},"ko":{"d":"움직이는 타이포, 인물 자막(lower-third), 데이터 그래픽, 정보 카드를 디자인해 복잡한 보도 내용을 더 보기 쉽고 전문적으로 만듭니다.","p":["데이터와 과정의 시각화","기획에 맞춘 색상과 글꼴 통일","간결하고 산만하지 않은 움직임"]}},"capcut":{"en":{"d":"My main daily editing tool for meeting news deadlines, from rough cuts, audio work and basic colour grading to subtitles and smooth motion effects.","p":["Fast editing that meets deadlines","Solid audio processing and noise separation","Efficient basic Motion keyframing"]},"zh":{"d":"每天赶新闻进度的主力剪辑工具，从粗剪、音频处理、基础调色到输出字幕和流畅的动效。","p":["快速剪辑，按时交付","出色的音频处理与降噪","熟练运用基础关键帧动画"]},"ja":{"d":"報道の締め切りに対応する日々の主力編集ツール。粗編集、音声処理、基本的なカラー調整から字幕書き出し、滑らかな動きの演出まで行います。","p":["締め切りを守るスピード編集","音声処理とノイズ分離","基本的なキーフレームアニメーション"]},"ko":{"d":"보도 일정을 맞추기 위해 매일 쓰는 주력 편집 도구입니다. 가편집, 오디오 작업, 기본 색보정부터 자막과 부드러운 모션 효과까지 처리합니다.","p":["마감에 맞춘 빠른 편집","안정적인 오디오 처리와 잡음 분리","기본 모션 키프레임 활용"]}},"canva":{"en":{"d":"Used to quickly design thumbnails, presentation slides, name tags, graphic frames and clean illustrative elements before they go into the video timeline.","p":["Eye-catching thumbnails","Consistent graphic layouts","Tidy colour and typography"]},"zh":{"d":"用于快速设计封面图、演示幻灯片、名牌、图文边框和简洁的插图元素，再导入视频时间线。","p":["吸睛的封面设计","统一的图形版式","清爽的配色与字体排版"]},"ja":{"d":"サムネイル、スライド、名前テロップ、フレーム、すっきりした図解素材を素早く作り、動画のタイムラインに取り込みます。","p":["目を引くサムネイル","統一感のあるレイアウト","整った配色とタイポグラフィ"]},"ko":{"d":"썸네일, 발표 슬라이드, 이름표, 그래픽 프레임, 깔끔한 일러스트 요소를 빠르게 디자인해 영상 타임라인에 넣습니다.","p":["눈길을 끄는 썸네일","일관된 그래픽 레이아웃","정돈된 색상과 타이포그래피"]}},"gemini":{"en":{"d":"An AI assistant for quick background research, story angle ideas, proofreading, multilingual translation and a smoother workflow.","p":["Quick information gathering and checking","Suggestions for a coherent script structure","Help with natural-sounding translation"]},"zh":{"d":"AI 助手，协助快速了解选题背景、构思切入角度、校对文字、多语言翻译并优化工作流程。","p":["快速汇总与核查信息","建议清晰连贯的脚本结构","辅助自然流畅的翻译"]},"ja":{"d":"テーマの背景調査、切り口のアイデア出し、文章の校正、多言語翻訳、作業効率化を支えるAIアシスタントです。","p":["情報の素早い整理と確認","筋の通った台本構成の提案","自然な翻訳のサポート"]},"ko":{"d":"주제 배경 조사, 접근 각도 구상, 문장 교정, 다국어 번역, 업무 흐름 개선을 돕는 AI 도우미입니다.","p":["빠른 정보 정리와 확인","짜임새 있는 대본 구성 제안","자연스러운 번역 지원"]}},"claude":{"en":{"d":"A companion for creating Motion Graphics effects and building interactive web interfaces, the clearest example being this very portfolio you are viewing.","p":["Helping create Motion Graphics effects","Building web interfaces & interactions","Turning visual ideas into working products"]},"zh":{"d":"制作动态图形特效、搭建交互式网页界面时的得力伙伴，您正在浏览的整个作品集网站就是典型例子。","p":["协助制作动态图形特效","搭建网页界面与交互","把视觉创意变成可实际运行的作品"]},"ja":{"d":"モーショングラフィックスの演出づくりと、インタラクティブなWebインターフェース構築のパートナーです。今ご覧のこのポートフォリオサイト全体がその代表例です。","p":["モーショングラフィックス演出の制作を支援","WebのUIとインタラクションを構築","ビジュアルのアイデアを実際に動く作品に"]},"ko":{"d":"모션 그래픽 효과를 만들고 인터랙티브 웹 인터페이스를 구축할 때 함께하는 도구입니다. 지금 보고 계신 이 포트폴리오 사이트 전체가 대표적인 예입니다.","p":["모션 그래픽 효과 제작 지원","웹 인터페이스와 인터랙션 구축","시각적 아이디어를 실제 작동하는 결과물로"]}}};
+for(const k in SKILL_TR)SKILL_DETAILS[k].tr=SKILL_TR[k];
+(()=>{
+const NAV={vi:['Trước','Tiếp theo'],en:['Previous','Next'],zh:['上一项','下一项'],ja:['前へ','次へ'],ko:['이전','다음']};
+const items=$$('[data-skill-id]'),dlg=$('#sdlg');let cur=0;
+const show=i=>{cur=(i+items.length)%items.length;const li=items[cur],d=SKILL_DETAILS[li.dataset.skillId],v=d.tr?.[lang]||d;
+ $('#sk-k').textContent=$$('.skills .mono')[cur<4?0:1].textContent;$('#sk-t').textContent=li.textContent;$('#sk-d').textContent=v.d;
+ $('#sk-p').innerHTML=v.p.map(x=>`<li>${x.replace(/&/g,'&amp;')}</li>`).join('');
+ const im=new Image();im.alt=li.textContent;im.onload=()=>im.style.opacity=1;im.onerror=()=>im.remove();im.src=d.img;$('#sk-img').replaceChildren(im);$('.sk-body').scrollTop=0;
+ $('#sk-prev').textContent='← '+NAV[lang][0];$('#sk-next').textContent=NAV[lang][1]+' →'};
+items.forEach(li=>{li.tabIndex=0;li.setAttribute('role','button');li.setAttribute('aria-haspopup','dialog')});
+const open=li=>{show(items.indexOf(li));if(!dlg.open)dlg.showModal();sfx.pop()};
+document.addEventListener('click',e=>{const li=e.target.closest('[data-skill-id]');if(li)open(li)});
+document.addEventListener('keydown',e=>{const li=e.target.closest?.('[data-skill-id]');if(li&&(e.key=='Enter'||e.key==' ')){e.preventDefault();open(li)}});
+$('#sk-prev').onclick=()=>show(cur-1);$('#sk-next').onclick=()=>show(cur+1);$('#sk-x').onclick=()=>dlg.close();
+dlg.onclick=e=>{if(e.target==dlg)dlg.close()};
+})();
+
 // ===== Màn hình Intro =====
 const intro=$('#intro'),behind=$$('nav,main,footer'),t0=performance.now(),p2=v=>String(v).padStart(2,'0');
 behind.forEach(e=>e.inert=true);$('#go').focus({preventScroll:true});
@@ -521,7 +725,15 @@ const dockTC=()=>{const el=$('#itc');if(!el)return;const r=el.getBoundingClientR
  void el.offsetWidth;el.style.transition='';el.style.transform='';el.classList.add('docked');
  setTimeout(()=>el.classList.add('settled'),720)};
 const enter=sound=>{if(intro.classList.contains('out'))return;dockTC();document.body.classList.remove('intro');behind.forEach(e=>e.inert=false);menu(false);
- sfx.enter(sound);$('.util').after($('#dust'));intro.classList.add('out');setTimeout(()=>{intro.remove();reveal()},calm?0:500)};
+ sfx.enter(sound);vt?.skipTransition();$('.util').after($('#dust'));if(!calm)cinema();intro.classList.add('out');setTimeout(()=>{intro.remove();reveal()},calm?0:1300)};
+const cinema=()=>{const r=$('#go').getBoundingClientRect(),o=document.createElement('i');o.className='ripple';
+ Object.assign(o.style,{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px'});document.body.append(o);
+ o.animate([{transform:'scale(1)',opacity:1},{transform:'scale(9)',opacity:0}],{duration:1150,easing:'cubic-bezier(.22,1,.36,1)'}).onfinish=()=>o.remove();
+ const u=$('.util');u.style.zIndex=101;setTimeout(()=>u.style.zIndex='',1300);
+ u.animate([{translate:'40px 0',opacity:0},{translate:'0 0',opacity:1}],{duration:950,delay:350,easing:'cubic-bezier(.22,1,.36,1)',fill:'backwards'});
+ $$('.hero.rv,.hero .rv').forEach(e=>{e.style.transition='none';e.classList.add('in');setTimeout(()=>e.style.transition='',2100)});
+ ['.copy .badge','.copy>p','.copy h1','.copy .row a:first-child','.copy .row a:last-child','.hero .ava'].forEach((q,i)=>$(q)?.animate(
+  [{opacity:0,translate:'0 34px',filter:'blur(12px)'},{opacity:1,translate:'0 0',filter:'blur(0)'}],{duration:1150,delay:350+i*100,easing:'cubic-bezier(.22,1,.36,1)',fill:'backwards'}))};
 $('#go').onclick=()=>enter(true);$('#quiet').onclick=()=>enter(false);
 
 // Hạt bụi ánh sáng điện ảnh (canvas nhẹ, không vẽ đường nối)
@@ -546,31 +758,6 @@ $('#go').onclick=()=>enter(true);$('#quiet').onclick=()=>enter(false);
     while(P.length<n)P.push(mk(true));
     P.length=n;
   }
-  // ===== Vortex sparks khi bấm công tắc Nhật thực =====
-  let S=[];
-  const DARK=[[255,110,30],[155,75,255],[0,212,255]],LIGHT=[[255,190,20],[255,135,45],[240,110,60]];
-  addEventListener('eclipse',e=>{if(still)return;
-    const d=e.detail,n=mobile()?70:140,R=Math.min(Math.max(W,H)*.6,720),t0=performance.now();
-    S=Array.from({length:n},(_,i)=>({x:d.x,y:d.y,t0:t0+rnd(0,160),dur:d.dark?rnd(750,940):rnd(550,780),
-      a:i/n*6.283+rnd(-.2,.2),spin:rnd(2.2,3.8),r0:rnd(12,44),R:rnd(.25,1)*R,w:rnd(1,2.6),dark:d.dark}));
-    start();
-  });
-  function sparks(t){
-    if(!S.length)return;
-    cx.save();cx.shadowBlur=0;cx.lineCap='round';
-    if(S[0].dark)cx.globalCompositeOperation='lighter';
-    S=S.filter(p=>t-p.t0<p.dur);
-    for(const p of S){
-      const k=(t-p.t0)/p.dur;if(k<0)continue;
-      const at=q=>{const o=1-Math.pow(1-q,3),r=p.r0+p.R*o*o,an=p.a+p.spin*o;return[p.x+Math.cos(an)*r,p.y+Math.sin(an)*r]};
-      const u=at(Math.max(k-.12,0)),m=at(Math.max(k-.06,0)),v=at(k),pal=p.dark?DARK:LIGHT;
-      const i=k<.45?0:1,f=Math.min(Math.max(i?(k-.45)/.4:k/.45,0),1);
-      cx.strokeStyle='rgba('+pal[i].map((c,j)=>Math.round(c+(pal[i+1][j]-c)*f))+','+(Math.min(k*9,1)*(1-k*k)).toFixed(3)+')';
-      cx.lineWidth=p.w*(1-k*.5);
-      cx.beginPath();cx.moveTo(u[0],u[1]);cx.quadraticCurveTo(2*m[0]-(u[0]+v[0])/2,2*m[1]-(u[1]+v[1])/2,v[0],v[1]);cx.stroke();
-    }
-    cx.restore();
-  }
   function frame(t){
     raf=requestAnimationFrame(frame);
     const dt=Math.min((t-last)/1000||0,.05);last=t;
@@ -592,7 +779,6 @@ $('#go').onclick=()=>enter(true);$('#quiet').onclick=()=>enter(false);
       cx.shadowColor='rgba('+c+',.8)';cx.shadowBlur=p.r*3;
       cx.beginPath();cx.arc(p.x+ox,p.y+oy,p.r,0,6.283);cx.fill();
     }
-    sparks(t);
   }
   const start=()=>{if(!raf&&!document.hidden){last=performance.now();raf=requestAnimationFrame(frame);}};
   const stop=()=>{cancelAnimationFrame(raf);raf=0;};
@@ -607,7 +793,7 @@ $('#go').onclick=()=>enter(true);$('#quiet').onclick=()=>enter(false);
   if(still){frame(performance.now());stop();}else start();
 })();
 </script>
-<div id="scrub" aria-hidden="true"><b></b><i></i></div>
+<div id="scrub" role="slider" aria-label="Thanh tua trang" aria-valuemin="0" aria-valuemax="100" tabindex="0"><b></b><i></i><u></u></div>
 <div id="cur" popover="manual" aria-hidden="true"><span>PLAY ▶</span></div>
 <script>
 // ===== 1. Thanh tiến độ cuộn =====
@@ -618,24 +804,39 @@ const draw=()=>{q=0;const max=de.scrollHeight-de.clientHeight,k=max>0?Math.min(M
 const ask=()=>{q||=requestAnimationFrame(draw)};
 addEventListener('scroll',ask,{passive:true});addEventListener('resize',ask);
 new ResizeObserver(ask).observe(document.body);ask();
+// tua trang bằng click / kéo
+const s=$('#scrub'),tip=$('#scrub u'),ids=['home','about','works','process','contact'];
+const max=()=>de.scrollHeight-de.clientHeight,jump=y=>scrollTo({top:y,behavior:'instant'});
+let drag=false,goal=0,pos=0,run=0;
+const glide=()=>{pos+=(goal-pos)*(calm?1:.22);if(Math.abs(goal-pos)<1)pos=goal;jump(pos);run=pos!==goal?requestAnimationFrame(glide):0};
+const seek=y=>{goal=Math.max(0,Math.min(y,max()));if(!run){pos=scrollY;run=requestAnimationFrame(glide)}};
+const at=e=>Math.max(0,Math.min(e.clientX/de.clientWidth,1));
+const label=k=>{const y=k*max()+innerHeight*.45;let j=0;ids.forEach((id,i)=>{if($('#'+id).offsetTop<=y)j=i});
+ tip.textContent=M[lang][11+j]+' '+Math.round(k*100)+'%';
+ tip.style.left=Math.max(6,Math.min(k*de.clientWidth-tip.offsetWidth/2,de.clientWidth-tip.offsetWidth-6))+'px'};
+s.addEventListener('pointerdown',e=>{if(e.button)return;e.preventDefault();drag=true;s.setPointerCapture(e.pointerId);s.classList.add('act');label(at(e));seek(at(e)*max())});
+s.addEventListener('pointermove',e=>{label(at(e));if(drag)seek(at(e)*max())});
+const end=()=>{drag=false;s.classList.remove('act')};
+s.addEventListener('pointerup',end);s.addEventListener('pointercancel',end);s.addEventListener('lostpointercapture',end);
+addEventListener('wheel',()=>{cancelAnimationFrame(run);run=0},{passive:true});
+s.addEventListener('keydown',e=>{const d={ArrowLeft:-.05,ArrowRight:.05}[e.key];if(!d)return;e.preventDefault();seek((run?goal:scrollY)+d*max())});
+addEventListener('scroll',()=>s.setAttribute('aria-valuenow',Math.round(100*scrollY/(max()||1))),{passive:true});
 })();
 // ===== 2. Con trỏ biến hình (chỉ chuột) =====
 (()=>{
 const c=$('#cur'),mq=matchMedia('(hover:hover) and (pointer:fine)');
-let x=0,y=0,tx=0,ty=0,raf=0,last=0,seen=false;
+let seen=false;
+const VIEW={vi:'XEM',en:'VIEW',zh:'查看',ja:'見る',ko:'보기'};
 // đưa vòng tròn lên lớp trên cùng (kể cả khi popup đang mở)
 const top=()=>{try{if(c.matches(':popover-open'))c.hidePopover();c.showPopover()}catch(e){}};
-const put=()=>c.style.transform=`translate3d(${x}px,${y}px,0) translate(-50%,-50%)`;
-const loop=t=>{const k=calm?1:1-Math.pow(.85,Math.min(t-last,50)/16.67);last=t;
- x+=(tx-x)*k;y+=(ty-y)*k;put();
- raf=Math.abs(tx-x)+Math.abs(ty-y)>.1?requestAnimationFrame(loop):0};
+const put=(x,y)=>c.style.transform=`translate3d(${x}px,${y}px,0)`;
 const state=el=>{const card=el.closest?.('#list .card');
  c.classList.toggle('play',!!card);
- c.classList.toggle('link',!card&&!!el.closest?.('button,a,[role=button]'))};
+ const view=!!el.closest?.('.skills li');c.classList.toggle('view',view);const txt=view?VIEW[lang]||VIEW.vi:'PLAY ▶';if(c.firstElementChild.textContent!==txt)c.firstElementChild.textContent=txt;
+ c.classList.toggle('link',!card&&!view&&!!el.closest?.('button,a,[role=button],#scrub'))};
 addEventListener('pointermove',e=>{if(!mq.matches||e.pointerType!=='mouse')return c.classList.remove('on');
- tx=e.clientX;ty=e.clientY;if(!seen){seen=true;x=tx;y=ty;put();top()}
- c.classList.add('on');state(e.target);
- if(!raf){last=performance.now();raf=requestAnimationFrame(loop)}},{passive:true});
+ put(e.clientX,e.clientY);if(!seen){seen=true;top()}
+ c.classList.add('on');state(e.target)},{passive:true});
 addEventListener('pointerover',e=>{if(e.pointerType==='mouse')state(e.target)},{passive:true});
 document.documentElement.addEventListener('pointerleave',()=>c.classList.remove('on'));
 $$('dialog').forEach(d=>new MutationObserver(()=>{if(seen)top()}).observe(d,{attributes:true,attributeFilter:['open']}));
@@ -646,20 +847,24 @@ const SET={zh:'一二十丁七人入八力口',ja:'ノメソリニトハレ二�
 let raf=0,nodes=[],boxes=[],prev;
 const stop=()=>{cancelAnimationFrame(raf);nodes.forEach(([n,s])=>n.nodeValue=s);boxes.forEach(([e,h])=>e.style.height=h);nodes=[];boxes=[]};
 const run=()=>{const set=SET[lang]||SET.x,seen=new Set();
- $$('main h1,main h2,main em').forEach(el=>{
-  if(el.matches('h1,h2')){boxes.push([el,el.style.height]);el.style.height=el.offsetHeight+'px'}
+ const home=document.body.classList.contains('intro');
+ $$(home?'#intro [data-in="0"],#quiet':'main h1,main h2,.skills .mono,.copy .row a,.more a,.send,.cp,.see,.step h3,#list h3').forEach(el=>{
+  boxes.push([el,el.style.height]);el.style.height=el.offsetHeight?el.offsetHeight+'px':'';
   const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let n;
   while(n=w.nextNode())if(!seen.has(n)){seen.add(n);nodes.push([n,n.nodeValue])}});
+ if(!home)$$('main p,main .quote h3,footer p').forEach(p=>{if(!p.matches('.badge'))p.animate([{opacity:.25},{opacity:1}],{duration:350,easing:'ease-out'})});
  const t0=performance.now();let tick=0;
- const step=t=>{const k=(t-t0)/450;if(k>=1)return stop();
+ const step=t=>{const k=(t-t0)/900;if(k>=1)return stop();
   if(t-tick>40){tick=t;nodes.forEach(([n,s])=>{const a=Array.from(s);
    n.nodeValue=a.map((ch,i)=>{if(i<k*a.length||!/[\p{L}\p{N}]/u.test(ch))return ch;
     const r=set[Math.random()*set.length|0];return ch!==ch.toLowerCase()?r.toUpperCase():r}).join('')})}
   raf=requestAnimationFrame(step)};
  step(t0)};
 // trả chữ gốc TRƯỚC khi trang đổi ngôn ngữ, chạy hiệu ứng SAU đó
-addEventListener('click',e=>{if(e.target.closest('#lmenu [data-l],#ilang [data-l]')){stop();prev=lang}},true);
-addEventListener('click',e=>{if(!calm&&e.target.closest('#lmenu [data-l],#ilang [data-l]')&&lang!==prev)run()});
+addEventListener('click',e=>{if(e.target.closest('#lmenu [data-lang],#ilang [data-lang]')){stop();prev=lang}},true);
+addEventListener('click',e=>{const b=e.target.closest('#lmenu [data-lang],#ilang [data-lang]');if(!b)return;
+ (b.closest('#lmenu')?[b,$('#lbtn')]:[b]).forEach(x=>{x.classList.remove('ping');void x.offsetWidth;x.classList.add('ping');x.addEventListener('animationend',()=>x.classList.remove('ping'),{once:true})});
+ sfx.decode();if(!calm)run()});
 })();
 </script>
 </body>
