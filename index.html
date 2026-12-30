@@ -15,8 +15,7 @@
 <meta property="og:locale" content="vi_VN">
 <meta property="og:title" content="Lê Trường Phong · Video Editor &amp; Quay phim">
 <meta property="og:description" content="Biến câu chuyện phức tạp thành video mạch lạc, cuốn hút. Portfolio video báo chí và truyền thông số của Lê Trường Phong.">
-<meta property="og:image" content="https://letruongphong.github.io/avatar.jpg">
-<meta property="og:url" content="https://letruongphong.github.io/">
+<meta property="og:image" content="avatar.jpg">
 <meta property="og:image:alt" content="Lê Trường Phong">
 <meta name="twitter:card" content="summary_large_image">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono&family=Playfair+Display:ital,wght@1,500&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
@@ -222,6 +221,28 @@ nav [data-tip]::after{display:none}
 .util>button{width:32px;height:32px}
 .util #lbtn{height:32px;padding:0 8px}
 }
+/* ===== Công tắc Nhật thực ===== */
+.ecl,.util #theme{--h:42px;position:relative;flex:none;display:block;width:calc(var(--h)*2);height:var(--h);padding:0;border:0;border-radius:99px;cursor:pointer;
+ background:#141419;box-shadow:inset 0 3px 8px rgba(0,0,0,.75),inset 0 -1px 2px rgba(255,255,255,.1),0 1px 0 rgba(255,255,255,.08);transition:background-color .6s,box-shadow .6s}
+.util #theme{--h:22px;margin:0 3px}.util #theme:hover{background:#141419}
+.ecl .sun,.ecl .moon{position:absolute;top:calc(var(--h)*.12);width:calc(var(--h)*.76);height:calc(var(--h)*.76);border-radius:50%}
+.ecl .sun{right:calc(var(--h)*.12);background:radial-gradient(circle at 40% 38%,#fffbe0,#ffd23f 48%,#ff9416);box-shadow:0 0 calc(var(--h)*.28) rgba(255,180,40,.75)}
+.ecl .moon{left:calc(var(--h)*.12);z-index:1;transform:translateX(var(--h));background:#000;
+ box-shadow:0 0 0 1px #fff,0 0 calc(var(--h)*.12) calc(var(--h)*.05) #ffe7a3,0 0 calc(var(--h)*.36) calc(var(--h)*.11) rgba(0,212,255,.85);
+ transition:transform .65s cubic-bezier(.34,1.56,.64,1),background-color .4s,box-shadow .5s}
+.ecl .moon svg{display:block;width:100%;height:100%;fill:rgba(60,65,85,.28);stroke:none;opacity:0;transition:opacity .4s}
+:root.light .ecl,:root.light .util #theme{background:#e4e6ec;box-shadow:inset 0 3px 7px rgba(30,35,60,.22),inset 0 -2px 3px #fff,0 1px 0 #fff}
+:root.light .ecl .moon{transform:none;background:radial-gradient(circle at 35% 32%,#fff,#d5d9e4 55%,#a9afc0);box-shadow:0 1px 4px rgba(30,35,60,.35)}
+:root.light .ecl .moon svg{opacity:1}
+.ecl:focus-visible{outline:2px solid var(--ac,#00D4FF);outline-offset:3px}
+body,#intro{transition:background-color .6s,color .6s,opacity .5s,transform .5s}
+#intro #dust{z-index:0}
+:root.light #intro{background:#FAFAFA;color:#18181B}
+:root.light .ibox [data-in="0"],:root.light #quiet,:root.light .ilang button,:root.light .itc:not(.tcfix){color:#52525B}
+:root.light #go{color:#0369A1;border-color:#0369A1;background:rgba(255,255,255,.6)}
+:root.light .ilang button[aria-current=true]{color:#0369A1;text-shadow:none}
+:root.light body.intro .util{--card:#fff;--fg:#18181B;--mut:#52525B;--line:rgba(0,0,0,.09);--hi:#fff;--bg:#FAFAFA}
+@media(max-width:640px){.ecl{--h:36px}.util #theme{--h:19px;margin:0 2px}}
 </style>
 </head>
 <body class="intro">
@@ -232,6 +253,7 @@ nav [data-tip]::after{display:none}
 <div class="ibox"><p class="itc" id="itc"><span id="tc">00:00:00:00</span><span class="dot"> · </span><span class="pf">PORTFOLIO 2026</span></p><h2 id="iname">Lê Trường Phong</h2><p data-in="0">Video Editor &amp; Quay phim</p>
 <button id="go" type="button" aria-label="Bắt đầu trải nghiệm"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4v16l13-8z"/></svg></button>
 <button id="quiet" data-in="2">Vào không bật âm thanh</button>
+<button class="ecl" type="button" aria-label="Đổi giao diện sáng/tối"><span class="sun"></span><span class="moon"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="11" cy="11" r="4"/><circle cx="21" cy="19" r="5"/><circle cx="10" cy="22" r="2.5"/><circle cx="22" cy="8" r="2"/></svg></span></button>
 <div class="ilang" id="ilang" role="group" aria-label="Language"><button data-l="vi" lang="vi">Tiếng Việt</button><i aria-hidden="true">·</i><button data-l="en" lang="en">English</button><i aria-hidden="true">·</i><button data-l="zh" lang="zh">中文</button><i aria-hidden="true">·</i><button data-l="ja" lang="ja">日本語</button><i aria-hidden="true">·</i><button data-l="ko" lang="ko">한국어</button></div></div>
 </div>
 <noscript><style>#intro{display:none}</style></noscript>
@@ -247,7 +269,7 @@ nav [data-tip]::after{display:none}
 <div class="util">
 <button id="bgmb" data-tip="Nhạc nền: Bật" aria-label="Nhạc nền: Bật" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/><path class="moff" d="M3 3l18 18"/></svg></button>
 <button id="sfx" data-tip="Âm thanh: Bật" aria-label="Âm thanh: Bật" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M11 5L6 9H2v6h4l5 4z"/><path class="von" d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/><path class="voff" d="M22 9l-6 6M16 9l6 6"/></svg></button>
-<button id="theme" data-tip="Sáng / Tối" aria-label="Đổi giao diện sáng/tối"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3v18a9 9 0 0 0 0-18z" fill="currentColor"/></svg></button>
+<button id="theme" class="ecl" type="button" data-tip="Sáng / Tối" aria-label="Đổi giao diện sáng/tối"><span class="sun"></span><span class="moon"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="11" cy="11" r="4"/><circle cx="21" cy="19" r="5"/><circle cx="10" cy="22" r="2.5"/><circle cx="22" cy="8" r="2"/></svg></span></button>
 <div class="lang"><button id="lbtn" aria-label="Language" aria-expanded="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3.5 4 3.5 14 0 18M12 3c-3.5 4-3.5 14 0 18"/></svg><b>VI</b>▾</button>
 <div id="lmenu" hidden><button data-l="vi">Tiếng Việt (VI)</button><button data-l="en">English (EN)</button><button data-l="zh">中文 (ZH)</button><button data-l="ja">日本語 (JA)</button><button data-l="ko">한국어 (KO)</button></div></div>
 </div>
@@ -354,7 +376,12 @@ $$('main section').forEach(s=>spy.observe(s));
 
 const root=document.documentElement;
 try{if(localStorage.theme=='light')root.classList.add('light')}catch(e){}
-$('#theme').onclick=()=>{const l=root.classList.toggle('light');try{localStorage.theme=l?'light':'dark'}catch(e){}};
+const paintEcl=()=>$$('.ecl').forEach(e=>e.setAttribute('aria-pressed',!root.classList.contains('light')));
+const toggleTheme=btn=>{const l=root.classList.toggle('light'),r=btn.getBoundingClientRect();
+ try{localStorage.theme=l?'light':'dark'}catch(e){}
+ paintEcl();$('meta[name=theme-color]').content=l?'#FAFAFA':'#09090B';
+ sfx.eclipse(!l);dispatchEvent(new CustomEvent('eclipse',{detail:{x:r.left+r.width/2,y:r.top+r.height/2,dark:!l}}))};
+$$('.ecl').forEach(e=>e.onclick=()=>toggleTheme(e));paintEcl();
 
 
 let timer;
@@ -392,7 +419,7 @@ const bgmDown=()=>{if(!bgm||bgmDead)return;bgmFade(0,500,()=>{if(!mus)try{bgm.pa
 const sfxGain=()=>{if(out&&ctx)out.gain.setTargetAtTime(on?VOL:0,ctx.currentTime,.08)};
 let ctx,out,on=true,last=0,hasEntered=false; // chưa bấm vào Intro thì không đụng tới AudioContext
 try{on=localStorage.sfx!=='off'}catch(e){}
-const unlock=()=>{const AC=window.AudioContext||window.webkitAudioContext;if(!hasEntered||!AC||!on)return;
+const unlock=force=>{const AC=window.AudioContext||window.webkitAudioContext;if((!hasEntered&&force!==true)||!AC||!on)return;
  if(!ctx){ctx=new AC();out=ctx.createGain();out.gain.value=VOL;const lim=ctx.createDynamicsCompressor();
   lim.threshold.value=-3;lim.knee.value=0;lim.ratio.value=12;lim.attack.value=.002;lim.release.value=.1;
   out.connect(lim).connect(ctx.destination)}
@@ -408,7 +435,17 @@ const snap=(freq,q,ms,vol,at)=>{const n=Math.round(ctx.sampleRate*ms/1000),b=ctx
  for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*(1-i/n);
  const src=ctx.createBufferSource(),f=ctx.createBiquadFilter(),g=ctx.createGain();src.buffer=b;f.type='bandpass';f.frequency.value=freq;f.Q.value=q;g.gain.value=vol;
  src.connect(f).connect(g).connect(out);src.start(ctx.currentTime+at+.002);src.onended=()=>g.disconnect()};
+// quét nhiễu qua low-pass, tần số cắt trượt f0 → f1
+const sweep=(f0,f1,d,vol)=>{const t=ctx.currentTime+.005,n=Math.round(ctx.sampleRate*d),b=ctx.createBuffer(1,n,ctx.sampleRate),a=b.getChannelData(0);
+ for(let i=0;i<n;i++)a[i]=Math.random()*2-1;
+ const src=ctx.createBufferSource(),f=ctx.createBiquadFilter(),g=ctx.createGain();src.buffer=b;f.type='lowpass';f.Q.value=3;
+ f.frequency.setValueAtTime(f0,t);f.frequency.exponentialRampToValueAtTime(f1,t+d);
+ g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+d*.35);g.gain.exponentialRampToValueAtTime(.0001,t+d);
+ src.connect(f).connect(g).connect(out);src.start(t);src.onended=()=>g.disconnect()};
 const api={
+  eclipse:dark=>{if(!on)return;unlock(true);if(!ctx)return;out.gain.value=VOL;
+   if(dark){sweep(2600,110,.35,.55);tone(95,38,.35,.9);for(let i=0;i<6;i++)snap(2500+Math.random()*2500,5,5,1.1,.16+i*.032+Math.random()*.02)}
+   else{sweep(500,7500,.28,.22);tone(520,1560,.28,.25);tone(1046,2093,.24,.16,'sine',.04)}},
  tick:()=>play(()=>{const n=performance.now();if(ctx.state!=='running'||n-last<50)return;last=n;tone(2100,1400,.015,.7,'triangle')}),
  pop:()=>play(()=>{tone(320,120,.032,1);tone(1200,600,.008,.3,'triangle')}),
  flip:()=>play(()=>{tone(1100,650,.014,.55,'triangle');tone(1700,1150,.018,.75,'triangle',.042)}),
@@ -432,7 +469,8 @@ addEventListener('click',e=>{
  if(el.id==='sfx'){on=!on;try{localStorage.sfx=on?'on':'off'}catch(e){}api.paint();unlock();sfxGain();api.flip();return}
  if(el.id==='bgmb'){mus=!mus;try{localStorage.bgm=mus?'on':'off'}catch(e){}api.paint();if(mus)bgmUp();else bgmDown();api.flip();return}
  if(el.matches('#copy,#addr,#zcopy'))return; // đã có chime khi chép thành công
- if(el.matches('#theme,#lmenu [data-l]'))return api.flip();
+ if(el.matches('.ecl'))return; // công tắc có âm thanh riêng
+  if(el.matches('#lmenu [data-l]'))return api.flip();
  if(el.tagName==='DIALOG'&&e.target!==el)return; // bấm vào nội dung popup thì im lặng
  api.pop()},true);
 $$('dialog').forEach(d=>d.addEventListener('cancel',api.pop)); // đóng bằng phím Esc
@@ -469,7 +507,7 @@ const dockTC=()=>{const el=$('#itc');if(!el)return;const r=el.getBoundingClientR
  void el.offsetWidth;el.style.transition='';el.style.transform='';el.classList.add('docked');
  setTimeout(()=>el.classList.add('settled'),720)};
 const enter=sound=>{if(intro.classList.contains('out'))return;dockTC();document.body.classList.remove('intro');behind.forEach(e=>e.inert=false);menu(false);
- sfx.enter(sound);intro.classList.add('out');setTimeout(()=>{intro.remove();reveal()},calm?0:500)};
+ sfx.enter(sound);$('.util').after($('#dust'));intro.classList.add('out');setTimeout(()=>{intro.remove();reveal()},calm?0:500)};
 $('#go').onclick=()=>enter(true);$('#quiet').onclick=()=>enter(false);
 
 // Hạt bụi ánh sáng điện ảnh (canvas nhẹ, không vẽ đường nối)
@@ -494,6 +532,31 @@ $('#go').onclick=()=>enter(true);$('#quiet').onclick=()=>enter(false);
     while(P.length<n)P.push(mk(true));
     P.length=n;
   }
+  // ===== Vortex sparks khi bấm công tắc Nhật thực =====
+  let S=[];
+  const DARK=[[255,110,30],[155,75,255],[0,212,255]],LIGHT=[[255,190,20],[255,135,45],[240,110,60]];
+  addEventListener('eclipse',e=>{if(still)return;
+    const d=e.detail,n=mobile()?70:140,R=Math.min(Math.max(W,H)*.6,720),t0=performance.now();
+    S=Array.from({length:n},(_,i)=>({x:d.x,y:d.y,t0:t0+rnd(0,160),dur:d.dark?rnd(750,940):rnd(550,780),
+      a:i/n*6.283+rnd(-.2,.2),spin:rnd(2.2,3.8),r0:rnd(12,44),R:rnd(.25,1)*R,w:rnd(1,2.6),dark:d.dark}));
+    start();
+  });
+  function sparks(t){
+    if(!S.length)return;
+    cx.save();cx.shadowBlur=0;cx.lineCap='round';
+    if(S[0].dark)cx.globalCompositeOperation='lighter';
+    S=S.filter(p=>t-p.t0<p.dur);
+    for(const p of S){
+      const k=(t-p.t0)/p.dur;if(k<0)continue;
+      const at=q=>{const o=1-Math.pow(1-q,3),r=p.r0+p.R*o*o,an=p.a+p.spin*o;return[p.x+Math.cos(an)*r,p.y+Math.sin(an)*r]};
+      const u=at(Math.max(k-.12,0)),m=at(Math.max(k-.06,0)),v=at(k),pal=p.dark?DARK:LIGHT;
+      const i=k<.45?0:1,f=Math.min(Math.max(i?(k-.45)/.4:k/.45,0),1);
+      cx.strokeStyle='rgba('+pal[i].map((c,j)=>Math.round(c+(pal[i+1][j]-c)*f))+','+(Math.min(k*9,1)*(1-k*k)).toFixed(3)+')';
+      cx.lineWidth=p.w*(1-k*.5);
+      cx.beginPath();cx.moveTo(u[0],u[1]);cx.quadraticCurveTo(2*m[0]-(u[0]+v[0])/2,2*m[1]-(u[1]+v[1])/2,v[0],v[1]);cx.stroke();
+    }
+    cx.restore();
+  }
   function frame(t){
     raf=requestAnimationFrame(frame);
     const dt=Math.min((t-last)/1000||0,.05);last=t;
@@ -515,10 +578,12 @@ $('#go').onclick=()=>enter(true);$('#quiet').onclick=()=>enter(false);
       cx.shadowColor='rgba('+c+',.8)';cx.shadowBlur=p.r*3;
       cx.beginPath();cx.arc(p.x+ox,p.y+oy,p.r,0,6.283);cx.fill();
     }
+    sparks(t);
   }
   const start=()=>{if(!raf&&!document.hidden){last=performance.now();raf=requestAnimationFrame(frame);}};
   const stop=()=>{cancelAnimationFrame(raf);raf=0;};
   resize();
+  const intro=document.getElementById('intro');if(intro)intro.insertBefore(cv,intro.querySelector('.ibox'));
   let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(resize,150)});
   if(matchMedia('(hover:hover)').matches){
     addEventListener('pointermove',e=>{tx=e.clientX;ty=e.clientY;if(!hasPtr){mx=tx;my=ty;hasPtr=true;}},{passive:true});
